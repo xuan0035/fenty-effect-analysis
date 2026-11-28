@@ -3,183 +3,1010 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Fenty Effect — Shade Inclusivity Analysis</title>
+<title>The Fenty Effect? | Foundation shade ranges, 2016 to 2025</title>
+<meta name="description" content="Did Fenty Beauty's 40-shade launch change the foundation industry? An interactive look at 314 product lines from 2016 to 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+  :root {
+    --paper: #fbf7f2;
+    --paper-deep: #f2e9df;
+    --ink: #2b1d16;
+    --ink-soft: #4a3a30;
+    --muted: #7a6a5e;
+    --faint: #a8998c;
+    --rule: #e2d5c7;
+    --accent: #b5653a;
+    --accent-soft: #ead2c2;
+
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Urbanist", "Helvetica Neue", sans-serif;
+
+    --step--1: 0.84rem;
+    --step-0: 1.06rem;
+    --step-1: 1.3rem;
+    --step-2: 1.7rem;
+    --step-3: clamp(2rem, 3.6vw, 2.8rem);
+    --step-4: clamp(2.6rem, 5vw, 4rem);
+    --step-5: clamp(3.4rem, 10vw, 8rem);
+
+    --space-1: 6px;
+    --space-2: 12px;
+    --space-3: 20px;
+    --space-4: 32px;
+    --space-5: 48px;
+    --space-6: 80px;
+    --space-7: 128px;
+
+    --gutter: clamp(20px, 5vw, 64px);
+    --measure: 1200px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #ffffff; color: #0a0a0a; }
 
-  header { background: #000; color: #fff; padding: 72px 60px 60px; position: relative; overflow: hidden; }
-  header::after { content: ''; position: absolute; right: -80px; top: -80px; width: 400px; height: 400px; border: 1px solid rgba(255,255,255,0.08); border-radius: 50%; }
-  header::before { content: ''; position: absolute; right: 40px; top: 40px; width: 200px; height: 200px; border: 1px solid rgba(255,255,255,0.06); border-radius: 50%; }
-  .header-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #888; margin-bottom: 20px; }
-  header h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
-  header h1 em { font-style: italic; color: #ccc; }
-  header p { font-size: 0.95rem; color: #999; max-width: 560px; line-height: 1.7; font-weight: 300; }
+  html { scroll-behavior: smooth; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #e8e8e8; }
-  .stat { padding: 36px 40px; border-right: 1px solid #e8e8e8; }
-  .stat:last-child { border-right: none; }
-  .stat .num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: #000; margin-bottom: 6px; }
-  .stat .num.down { color: #555; }
-  .stat .label { font-size: 0.75rem; color: #999; letter-spacing: 0.05em; text-transform: uppercase; }
+  body {
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    background: var(--paper);
+    color: var(--ink);
+  }
 
-  .context { padding: 60px; background: #f9f9f9; border-bottom: 1px solid #e8e8e8; }
-  .context-inner { max-width: 800px; }
-  .context h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 20px; }
-  .context p { font-size: 0.92rem; color: #444; line-height: 1.8; margin-bottom: 14px; font-weight: 300; }
-  .context p:last-child { margin-bottom: 0; }
-  .context strong { color: #000; font-weight: 500; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
 
-  .section { padding: 60px; border-bottom: 1px solid #e8e8e8; }
-  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
-  .section-num { font-size: 0.7rem; letter-spacing: 0.2em; color: #bbb; text-transform: uppercase; }
-  .section h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #000; }
-  .section p { font-size: 0.88rem; color: #777; margin-bottom: 32px; line-height: 1.6; max-width: 640px; margin-top: 8px; }
-  .chart { width: 100%; height: 400px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  .finding { background: #000; color: #fff; padding: 16px 20px; margin-top: 20px; font-size: 0.85rem; line-height: 1.6; max-width: 600px; }
-  .finding span { color: #aaa; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-4);
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
 
-  footer { padding: 40px 60px; font-size: 0.78rem; color: #bbb; display: flex; justify-content: space-between; align-items: center; }
-  footer a { color: #000; text-decoration: none; border-bottom: 1px solid #ddd; }
+  .col-text { grid-column: 1 / span 7; }
+  .col-note { grid-column: 9 / span 4; }
+  .col-all { grid-column: 1 / -1; }
+  .col-narrow { grid-column: 1 / span 4; }
+  .col-wide-right { grid-column: 5 / -1; }
+  .col-wide-left { grid-column: 1 / span 8; }
+  .col-narrow-right { grid-column: 9 / -1; }
 
-  @media (max-width: 768px) {
-    header { padding: 48px 24px; }
-    header h1 { font-size: 2.2rem; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat { padding: 24px; }
-    .context, .section { padding: 40px 24px; }
-    footer { padding: 32px 24px; flex-direction: column; gap: 12px; }
+  .prose p + p { margin-top: var(--space-3); }
+  .prose p { color: var(--ink-soft); max-width: 62ch; }
+
+  .kicker {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1, h2, h3, .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+
+  h2 { font-size: var(--step-4); line-height: 1.05; margin: var(--space-2) 0 var(--space-4); max-width: 18ch; }
+
+  /* opener */
+  .opener { padding: var(--space-6) 0 var(--space-5); }
+
+  .opener h1 {
+    font-size: var(--step-5);
+    line-height: 0.92;
+    font-weight: 700;
+    margin: var(--space-3) 0 var(--space-4);
+    letter-spacing: -0.03em;
+  }
+
+  .opener h1 em { font-weight: 300; color: var(--accent); }
+
+  .deck {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.3;
+    font-weight: 300;
+    max-width: 36ch;
+    color: var(--ink-soft);
+  }
+
+  .byline {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-5);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--ink);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .byline strong { color: var(--ink); font-weight: 600; }
+
+  .strip-figure { margin: 0; }
+
+  #strip {
+    display: block;
+    width: 100%;
+    height: clamp(90px, 14vw, 170px);
+  }
+
+  .strip-figure figcaption {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: var(--space-2) var(--gutter) 0;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  /* lead finding */
+  .lead { padding: var(--space-6) 0; }
+
+  .lead-figure {
+    grid-column: 1 / span 4;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 11rem);
+    font-weight: 700;
+    line-height: 0.85;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+  }
+
+  .lead-text {
+    grid-column: 5 / span 6;
+    align-self: end;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.3;
+  }
+
+  .lead-text span { display: block; font-family: var(--font-body); font-size: var(--step-0); color: var(--muted); margin-top: var(--space-2); }
+
+  section { padding: var(--space-6) 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .note {
+    font-size: var(--step--1);
+    color: var(--muted);
+    line-height: 1.55;
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--accent);
+    align-self: start;
+  }
+
+  .note + .note { margin-top: var(--space-4); }
+  .note strong { display: block; color: var(--ink); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--space-1); }
+
+  .numbers { display: grid; gap: var(--space-3); }
+  .numbers div { display: flex; align-items: baseline; gap: var(--space-2); border-bottom: 1px solid var(--rule); padding-bottom: var(--space-2); }
+  .numbers dt { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1; min-width: 3ch; color: var(--ink); }
+  .numbers dd { color: var(--muted); font-size: var(--step--1); }
+  .numbers .flag dt { color: var(--accent); }
+
+  /* charts */
+  .figure { margin-top: var(--space-4); }
+
+  .chart { width: 100%; height: 500px; position: relative; }
+  .chart.tall { height: 640px; }
+  .chart.short { height: 440px; }
+
+  .chart[data-loading]::before {
+    content: "Loading chart";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--paper) 0%, var(--paper-deep) 50%, var(--paper) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  .chart[data-error] {
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--accent);
+    color: var(--ink-soft);
+    text-align: center;
+    padding: var(--space-4);
+    height: auto;
+    min-height: 200px;
+  }
+
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--step--1);
+  }
+
+  .toolbar .label { color: var(--muted); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  input[type="text"] {
+    font: inherit;
+    font-size: var(--step-0);
+    padding: var(--space-1) 0;
+    border: none;
+    border-bottom: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    min-width: 240px;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]::placeholder { color: var(--faint); }
+  input[type="text"]:hover { border-bottom-color: var(--accent); }
+  input[type="text"]:focus { outline: none; border-bottom-color: var(--accent); }
+  input[type="text"]:focus-visible { outline: none; box-shadow: 0 2px 0 var(--accent); }
+  input[aria-invalid="true"] { border-bottom-color: #a3402a; }
+
+  .text-btn {
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: var(--space-1) 0;
+    cursor: pointer;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .compare-actions .text-btn { text-align: left; }
+
+  .text-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .text-btn:active { transform: translateY(1px); }
+  .text-btn[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .switch { display: inline-flex; gap: var(--space-1); align-items: center; cursor: pointer; margin-left: auto; }
+  .switch input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+
+  .readout { font-size: var(--step--1); color: var(--accent); font-weight: 600; min-height: 1.6em; margin-top: var(--space-2); }
+
+  .pull {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.2;
+    font-weight: 400;
+    font-style: italic;
+    max-width: 24ch;
+    padding: var(--space-4) 0;
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--ink);
+  }
+
+  .pull span { display: block; font-family: var(--font-body); font-style: normal; font-size: var(--step-0); color: var(--ink-soft); max-width: 58ch; margin-top: var(--space-3); line-height: 1.65; }
+
+  .aside-finding {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+
+  .aside-finding em { color: var(--accent); }
+
+  /* shade explorer */
+  .compare {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--ink);
+  }
+
+  .pane { padding: var(--space-4) var(--space-4) var(--space-4) 0; }
+  .pane + .pane { border-left: 1px solid var(--rule); padding-left: var(--space-4); padding-right: 0; }
+
+  .pane input { width: 100%; }
+  .pane .msg { font-size: var(--step--1); color: #a3402a; min-height: 1.4em; margin-top: var(--space-1); }
+
+  .meta { margin-top: var(--space-3); display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); align-items: end; }
+  .meta .count { grid-row: span 3; font-family: var(--font-display); font-size: var(--step-5); font-weight: 700; line-height: 0.8; color: var(--accent); }
+  .meta strong { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; }
+  .meta .product { color: var(--ink-soft); line-height: 1.35; }
+  .meta .facts { color: var(--muted); font-size: var(--step--1); }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+    gap: 4px;
+    margin: var(--space-4) 0 var(--space-3);
+  }
+
+  .swatch {
+    aspect-ratio: 3 / 4;
+    background: var(--c);
+    border-radius: 2px;
+    position: relative;
+    transition: transform 0.2s var(--ease);
+    animation: swatch-in 0.45s var(--ease) both;
+    animation-delay: calc(var(--i) * 12ms);
+  }
+
+  .swatch:hover { transform: translateY(-4px); z-index: 2; }
+
+  .swatch:hover::after {
+    content: attr(data-hex);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.72rem;
+    padding: 3px 7px;
+    white-space: nowrap;
+  }
+
+  @keyframes swatch-in { from { opacity: 0; transform: translateY(8px); } }
+
+  .range-label { font-size: var(--step--1); color: var(--muted); display: flex; justify-content: space-between; }
+  .range-track { height: 6px; background: var(--rule); position: relative; margin-top: var(--space-1); }
+  .range-fill { position: absolute; top: 0; bottom: 0; transition: left 0.4s var(--ease), width 0.4s var(--ease); }
+
+  .compare-actions { grid-column: 1 / -1; display: flex; gap: var(--space-4); border-top: 1px solid var(--rule); padding-top: var(--space-2); }
+
+  /* model receipts as a ruled table */
+  .ledger { width: 100%; border-collapse: collapse; margin-top: var(--space-5); }
+  .ledger caption { text-align: left; font-size: var(--step--1); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-bottom: var(--space-2); }
+  .ledger tr { border-top: 1px solid var(--rule); }
+  .ledger tr:first-child { border-top: 1px solid var(--ink); }
+  .ledger th { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; color: var(--accent); text-align: left; padding: var(--space-2) var(--space-4) var(--space-2) 0; white-space: nowrap; width: 1%; }
+  .ledger td { padding: var(--space-2) 0; color: var(--ink-soft); }
+  .ledger td small { display: block; color: var(--faint); }
+
+  .seg { display: inline-flex; gap: var(--space-3); }
+
+  /* caveats as a numbered list */
+  .caveats { grid-column: 1 / -1; list-style: none; counter-reset: c; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-5); }
+  .caveats li { counter-increment: c; padding: var(--space-3) 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 3ch 1fr; column-gap: var(--space-2); align-content: start; }
+  .caveats li::before { content: counter(c, decimal-leading-zero); font-family: var(--font-display); color: var(--accent); font-weight: 600; }
+  .caveats h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.25; margin-bottom: var(--space-1); }
+  .caveats p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.6; grid-column: 2; }
+
+  .closing { background: var(--ink); color: var(--paper); padding: var(--space-7) 0; }
+
+  .closing p {
+    grid-column: 2 / span 10;
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1.1;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  .closing em { color: var(--accent-soft); font-weight: 600; font-style: italic; }
+
+  footer { padding: var(--space-4) 0 var(--space-5); font-size: var(--step--1); color: var(--muted); }
+  footer .grid > * { grid-column: span 6; }
+  footer .right { text-align: right; }
+
+  /* scroll reveal */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .swatch { animation: none; transition: none; }
+    .swatch:hover { transform: none; }
+    .range-fill { transition: none; }
+    .chart[data-loading]::before { animation: none; }
+  }
+
+  @media (max-width: 860px) {
+    .grid > *, .col-text, .col-note, .col-narrow, .col-wide-right, .col-wide-left, .col-narrow-right, .lead-figure, .lead-text { grid-column: 1 / -1; }
+    .col-note, .col-narrow-right { margin-top: var(--space-4); }
+    .lead-text { margin-top: var(--space-3); }
+    .compare, .caveats { grid-template-columns: 1fr; }
+    .pane { padding-right: 0; }
+    .pane + .pane { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; }
+    .chart { height: 420px; }
+    .chart.tall { height: 600px; }
+    input[type="text"] { min-width: 0; width: 100%; }
+    .switch { margin-left: 0; }
+    .closing p { grid-column: 1 / -1; }
+    footer .grid > * { grid-column: 1 / -1; }
+    footer .right { text-align: left; margin-top: var(--space-1); }
   }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<header>
-  <div class="header-label">Data Science · COGS 109 · UC San Diego</div>
-  <h1>The Fenty<br><em>Effect</em></h1>
-  <p>A data-driven investigation into whether Fenty Beauty's 2017 launch drove measurable change in foundation shade diversity across the U.S. cosmetics industry.</p>
+<header class="opener">
+  <div class="grid">
+    <div class="col-all">
+      <div class="kicker">A COGS 109 data story</div>
+      <h1>The Fenty <em>Effect?</em></h1>
+      <p class="deck">Fenty Beauty launched 40 foundation shades in 2017, and the industry was supposed to follow. We checked 314 product lines to see if it did.</p>
+    </div>
+    <div class="byline">
+      <span>By <strong>Welokiheiakeaeloa Gosline-Niheu, Xuan Yin, and Amelia Wong</strong></span>
+      <span>COGS 109 · UC San Diego</span>
+      <span>Data from 2016 to 2025</span>
+    </div>
+  </div>
 </header>
 
-<div class="stats">
-  <div class="stat">
-    <div class="num">314</div>
-    <div class="label">Product lines</div>
-  </div>
-  <div class="stat">
-    <div class="num">104</div>
-    <div class="label">Unique brands</div>
-  </div>
-  <div class="stat">
-    <div class="num">23.7</div>
-    <div class="label">Avg shades pre-2017</div>
-  </div>
-  <div class="stat">
-    <div class="num down">18.7</div>
-    <div class="label">Avg shades post-2017</div>
+<figure class="strip-figure">
+  <canvas id="strip" aria-label="Every shade in the dataset, sorted from lightest to deepest"></canvas>
+  <figcaption>All 5,895 shades in our data, lightest to deepest. Each sliver is one real foundation shade.</figcaption>
+</figure>
+
+<div class="lead reveal">
+  <div class="grid">
+    <div class="lead-figure">&minus;1.4</div>
+    <p class="lead-text">fewer shades per new product line, every year.<span>Wide shade ranges still come from a handful of brands. They never became the industry default.</span></p>
   </div>
 </div>
 
-<div class="context">
-  <div class="context-inner">
-    <h2>Background</h2>
-    <p>In September 2017, Rihanna's Fenty Beauty launched with <strong>40 foundation shades</strong> — an unprecedented range that directly challenged an industry long criticized for ignoring deeper skin tones. The launch was a cultural flashpoint, earning widespread praise from consumers of color who had historically been underserved by mainstream cosmetics.</p>
-    <p>But did Fenty's launch actually change industry behavior? Did competing brands expand their shade ranges in response, or did the market fragment into more narrowly targeted product lines? This project uses regression modeling and cross-validation on <strong>314 product lines across 104 brands</strong> (2016–2025) to test whether the Fenty Effect is real and quantifiable.</p>
-    <p>Four model specifications were compared — linear regression, OLS with brand dummies, LASSO regularization, and segmented piecewise regression with an explicit 2017 structural break — evaluated using <strong>5-fold cross-validation</strong> with RMSE as the primary metric.</p>
-  </div>
-</div>
+<main>
 
-<div class="section">
-  <div class="section-header">
-    <span class="section-num">01</span>
-    <h2>Average Shade Count Over Time</h2>
+<section class="reveal">
+  <div class="grid">
+    <div class="col-text prose">
+      <div class="kicker">01 · The question</div>
+      <h2>Did the rest of the industry catch up?</h2>
+      <p>Fenty's Pro Filt'r foundation came out in September 2017 with 40 shades, about double the 10 to 20 most brands offered at the time. Beauty writers started calling the wave of bigger shade ranges that followed the "Fenty Effect." There was plenty of anecdotal evidence for it, but nobody had really checked whether it shows up in the data.</p>
+      <p>Our hypothesis was simple. If the Fenty Effect changed the industry for good, newer foundation lines should come with more shades than older ones.</p>
+      <p>We merged two public datasets of foundation shades scraped from U.S. retailers, then recovered each product's approximate release date from the Internet Archive's Wayback Machine.</p>
+    </div>
+    <aside class="col-note">
+      <div class="note">
+        <strong>By the numbers</strong>
+        <dl class="numbers">
+          <div><dt>314</dt><dd>foundation product lines</dd></div>
+          <div><dt>104</dt><dd>brands</dd></div>
+          <div><dt>16</dt><dd>shades in the median line</dd></div>
+          <div class="flag"><dt>3</dt><dd>lines released before 2017</dd></div>
+        </dl>
+      </div>
+    </aside>
   </div>
-  <p>Mean unique shades per product line by release year. The dashed line marks Fenty's September 2017 launch.</p>
-  <div id="chart1" class="chart"></div>
-  <div class="finding">
-    <strong>Finding:</strong> <span>Contrary to expectations, average shade count per product line declined post-2017 (23.7 → 18.7). This may reflect market segmentation — brands launching more targeted lines with narrower tonal ranges rather than broad-spectrum expansions.</span>
-  </div>
-</div>
+</section>
 
-<div class="section">
-  <div class="section-header">
-    <span class="section-num">02</span>
-    <h2>Lightness Distribution: Before vs. After 2017</h2>
-  </div>
-  <p>Distribution of shade lightness values across all products (0 = darkest, 1 = lightest). A leftward shift post-2017 would indicate greater representation of deeper tones.</p>
-  <div id="chart2" class="chart"></div>
-  <div class="finding">
-    <strong>Finding:</strong> <span>Avg lightness shifted from 0.618 pre-2017 to 0.635 post-2017. The distribution shape reveals whether inclusivity gains were broad-based or concentrated in specific tonal ranges.</span>
-  </div>
-</div>
+<section class="reveal">
+  <div class="grid">
+    <div class="col-text">
+      <div class="kicker">02 · Every product line</div>
+      <h2>The trend points down, not up</h2>
+      <div class="prose"><p>Each dot is one foundation line, colored by its middle shade. The dark dashes mark each year's median. Hover over a dot for details, or click one to see all of its shades further down.</p></div>
+    </div>
+    <aside class="col-note">
+      <div class="note"><strong>Read with care</strong>2016, 2022, 2023, and 2025 each have four lines or fewer, so their medians jump around. The n under each year shows how many lines it has.</div>
+    </aside>
 
-<div class="section">
-  <div class="section-header">
-    <span class="section-num">03</span>
-    <h2>Top 15 Brands by Average Shade Count</h2>
+    <div class="col-all figure">
+      <div class="toolbar">
+        <span class="label">Highlight</span>
+        <input id="brand-search" type="text" list="brand-options" placeholder="Type a brand, like MAC" autocomplete="off" aria-label="Highlight a brand">
+        <datalist id="brand-options"></datalist>
+        <button class="text-btn" data-brand="FENTY BEAUTY by Rihanna" aria-pressed="false">Fenty Beauty</button>
+        <button class="text-btn" data-brand="MAC" aria-pressed="false">MAC</button>
+        <button class="text-btn" data-brand="Maybelline" aria-pressed="false">Maybelline</button>
+        <button class="text-btn" data-brand="" aria-pressed="false">Clear</button>
+        <label class="switch"><input type="checkbox" id="trend-toggle"> Show trend line</label>
+      </div>
+      <div class="readout" id="brand-readout" aria-live="polite"></div>
+      <div id="lines-chart" class="chart" data-loading></div>
+    </div>
+
+    <blockquote class="col-text pull">
+      About 1.4 fewer shades per new line, every year.
+      <span>That's what our simplest model estimates, and you can see the drift in the dots themselves, not just in a fitted line.</span>
+    </blockquote>
   </div>
-  <p>Average unique shades per product line across all analyzed brands. Persistent brand-level disparities remain despite industry-wide trends.</p>
-  <div id="chart3" class="chart"></div>
+</section>
+
+<section id="explorer" class="reveal">
+  <div class="grid">
+    <div class="col-text">
+      <div class="kicker">03 · Side by side</div>
+      <h2>What a shade count looks like</h2>
+      <div class="prose"><p>A number like "12 shades" is easy to skim past. Pick any two lines to see their ranges, lightest to deepest. Hover over a swatch for its hex code.</p></div>
+    </div>
+
+    <datalist id="line-options"></datalist>
+    <div class="compare">
+      <div class="pane" id="pane-a">
+        <input type="text" list="line-options" placeholder="Search a product line" aria-label="First product line" autocomplete="off">
+        <div class="msg" aria-live="polite"></div>
+        <div class="meta"></div>
+        <div class="swatches"></div>
+        <div class="range-label"><span>lightest</span><span>range covered</span><span>deepest</span></div>
+        <div class="range-track"><div class="range-fill"></div></div>
+      </div>
+      <div class="pane" id="pane-b">
+        <input type="text" list="line-options" placeholder="Search a product line" aria-label="Second product line" autocomplete="off">
+        <div class="msg" aria-live="polite"></div>
+        <div class="meta"></div>
+        <div class="swatches"></div>
+        <div class="range-label"><span>lightest</span><span>range covered</span><span>deepest</span></div>
+        <div class="range-track"><div class="range-fill"></div></div>
+      </div>
+    </div>
+    <div class="compare-actions">
+      <button class="text-btn" id="random-b">Compare with a random line</button>
+      <button class="text-btn" id="reset-pair">Back to Fenty vs. Maybelline</button>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="grid">
+    <div class="col-narrow">
+      <div class="kicker">04 · Brand vs. year</div>
+      <h2>The brand matters more</h2>
+      <div class="prose">
+        <p>To separate the industry trend from "some brands just make more shades," we fit a LASSO regression with release year plus a term for every brand. LASSO drops any term the data can't back up, and it kept 22 of 104.</p>
+        <p class="aside-finding" style="margin-top: var(--space-4)"><em>Fenty</em> has by far the biggest positive effect, then MAC and Cover FX. Release year is still the largest negative term, so the drop holds even after accounting for brand.</p>
+      </div>
+    </div>
+    <div class="col-wide-right">
+      <div id="lasso-chart" class="chart tall" data-loading></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="grid">
+    <div class="col-wide-left">
+      <div class="kicker">05 · A kinder explanation?</div>
+      <h2>Lines aren't just getting more specialized</h2>
+      <div id="spread-chart" class="chart short" data-loading></div>
+    </div>
+    <aside class="col-narrow-right prose" style="align-self: end">
+      <p>Maybe brands started splitting their shades across separate lines, like one for deeper skin and one for fair skin. If so, the shades inside newer lines would be bunched closer together.</p>
+      <p class="aside-finding">They aren't. The spread stayed basically flat, a slope of about <em>&minus;0.0008</em> a year against a typical spread of 0.018.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="grid">
+    <div class="col-text">
+      <div class="kicker">06 · Method</div>
+      <h2>How we checked our models</h2>
+      <div class="prose"><p>We compared models from simple to flexible with 5-fold cross-validation, split by product line so no line ever appeared in both training and testing. A good model has low test error and a small gap between training and test error.</p></div>
+    </div>
+    <aside class="col-note">
+      <div class="note" id="model-note" aria-live="polite"></div>
+    </aside>
+
+    <div class="col-all figure">
+      <div class="toolbar">
+        <span class="label">Outcome</span>
+        <div class="seg" role="group" aria-label="Choose outcome">
+          <button class="text-btn" data-set="shade" aria-pressed="true">Shade count</button>
+          <button class="text-btn" data-set="light" aria-pressed="false">Lightness spread</button>
+        </div>
+      </div>
+      <div id="model-chart" class="chart short" data-loading></div>
+    </div>
+
+    <div class="col-wide-left">
+      <table class="ledger">
+        <caption>Every version agrees on the direction</caption>
+        <tr><th>&minus;1.40</th><td>shades per year, using release year alone<small>M1</small></td></tr>
+        <tr><th>&minus;1.14</th><td>shades per year, after adjusting for brand<small>M2</small></td></tr>
+        <tr><th>&minus;1.16</th><td>shades per year, compared to each brand's own baseline<small>Robustness check</small></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="grid">
+    <div class="col-text">
+      <div class="kicker">07 · Limits</div>
+      <h2>What this can and can't tell us</h2>
+    </div>
+    <ol class="caveats">
+      <li><h3>We mostly measured the post-Fenty era</h3><p>Only 3 of 314 lines came out before 2017, so we can't separate a break at Fenty's launch from one smooth trend. The model with a built-in 2017 break dropped those terms entirely.</p></li>
+      <li><h3>Release dates are estimates</h3><p>They come from the first Wayback Machine snapshot of each product page. Lines without a snapshot were removed, and older or smaller brands are archived less often.</p></li>
+      <li><h3>The data leans toward big retailers</h3><p>Most products come from Sephora and Ulta listings, and hex codes from a website don't always match the real product.</p></li>
+      <li><h3>We counted shades per line, not per brand</h3><p>If brands now spread their range across several smaller lines, total choice could have grown even while each line shrank. Our data can't tell those apart.</p></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<div class="closing">
+  <div class="grid">
+    <p class="reveal">Eight years after Fenty's launch, a big shade range is still <em>a property of specific brands</em>, not the industry default.</p>
+  </div>
 </div>
 
 <footer>
-  <span>Xuan Yin · UC San Diego · COGS 109 · 2025</span>
-  <a href="https://github.com/xuan0035/fenty-effect-analysis">View on GitHub</a>
+  <div class="grid">
+    <span>Welokiheiakeaeloa Gosline-Niheu, Xuan Yin, and Amelia Wong · COGS 109, UC San Diego</span>
+    <span class="right"><a href="https://github.com/xuan0035/fenty-effect-analysis">Code and data on GitHub</a></span>
+  </div>
 </footer>
 
 <script>
-const data = {"yearly": [{"year": 2016, "avg_shade_count": 23.666666666666668}, {"year": 2017, "avg_shade_count": 26.178571428571427}, {"year": 2018, "avg_shade_count": 17.4375}, {"year": 2019, "avg_shade_count": 25.0625}, {"year": 2020, "avg_shade_count": 17.344086021505376}, {"year": 2021, "avg_shade_count": 17.016949152542374}, {"year": 2022, "avg_shade_count": 5.5}, {"year": 2023, "avg_shade_count": 27.5}, {"year": 2024, "avg_shade_count": 15.470588235294118}, {"year": 2025, "avg_shade_count": 49.0}], "pre_hist": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0], "post_hist": [0, 0, 0, 0, 2, 15, 41, 71, 111, 128, 159, 179, 230, 301, 233, 255, 237, 386, 530, 564, 587, 413, 540, 491, 164, 124, 127, 28, 42], "bin_centers": [0.017241379310344827, 0.05172413793103448, 0.08620689655172414, 0.12068965517241378, 0.15517241379310345, 0.1896551724137931, 0.22413793103448276, 0.2586206896551724, 0.2931034482758621, 0.3275862068965517, 0.3620689655172414, 0.39655172413793105, 0.43103448275862066, 0.46551724137931033, 0.5, 0.5344827586206897, 0.5689655172413792, 0.603448275862069, 0.6379310344827587, 0.6724137931034483, 0.7068965517241379, 0.7413793103448276, 0.7758620689655172, 0.8103448275862069, 0.8448275862068966, 0.8793103448275862, 0.9137931034482758, 0.9482758620689655, 0.9827586206896551], "brands": ["TOM FORD", "COVER FX", "SMITH & CULT", "MAC", "beautyblender", "Exa", "Rare Beauty by Selena Gomez", "Morphe", "ZOEVA", "ColourPop", "Juvia's Place", "Dose Of Colors", "UOMA Beauty", "Jouer Cosmetics", "FENTY BEAUTY by Rihanna"], "brand_shades": [34.0, 34.5, 35.0, 35.0, 36.0, 37.0, 38.0, 38.0, 38.0, 40.0, 40.0, 42.0, 44.0, 46.0, 48.0], "total_products": 314, "total_brands": 104, "pre_mean": 0.618, "post_mean": 0.635, "pre_avg": 23.7, "post_avg": 18.7, "change": -5.0};
+const D = {"lines": [{"p": "\"Un\" Cover-Up Cream Foundation", "b": "rms beauty", "y": 2021, "n": 14, "v": 0.02587, "h": ["#F7E2CE", "#F9D8C5", "#EDC2A9", "#EFB493", "#E2AA8D", "#D9A07F", "#D4987A", "#C78A64", "#C38060", "#B36E4E", "#A86B50", "#9E6450", "#816256", "#8A5B4D"], "m": "#C78A64", "j": 0.164}, {"p": "\"Un\" Cover-up Concealer", "b": "rms beauty", "y": 2020, "n": 16, "v": 0.02068, "h": ["#FDE6C2", "#F6D7B3", "#F4D1AB", "#FBCB9E", "#F1C298", "#ECB884", "#E1B082", "#E1AE80", "#DCAB7C", "#CF9A6B", "#CA9567", "#C3926A", "#AF7954", "#A77253", "#956C5A", "#7D5E4B"], "m": "#DCAB7C", "j": -0.037}, {"p": "#FauxFilter Full Coverage Matte Foundation", "b": "HUDA BEAUTY", "y": 2020, "n": 29, "v": 0.02605, "h": ["#E8CEBD", "#F0CEB2", "#EDD1B3", "#EACAAD", "#EAC49E", "#DDAF8C", "#D4B08D", "#D2AF8E", "#D4A980", "#CCA785", "#CAA482", "#CB9D74", "#C5A17A", "#CA9B75", "#C69A6A", "#B3875B", "#B38054", "#B3814F", "#AF8048", "#A47C52", "#AB7A38", "#A17642", "#9E6A43", "#966B42", "#A06838", "#8F653A", "#7A533C", "#714C30", "#69400F"], "m": "#C69A6A", "j": 0.215}, {"p": "#FauxFilter Skin Finish Buildable Coverage Foundation Stick", "b": "HUDA BEAUTY", "y": 2024, "n": 35, "v": 0.02385, "h": ["#FCEFDD", "#FCE7D8", "#FFE3D0", "#FCE7CD", "#FAE0CE", "#F9DFCD", "#F7D9B4", "#F8D1AE", "#F6C3B0", "#F8C7AB", "#F5CCAD", "#F8C8A9", "#F1CFB0", "#F3CCAE", "#F6D1AA", "#F0CBAC", "#F2C6AA", "#F5C9A4", "#EDC2A7", "#ECC8A5", "#F4BF96", "#E4B38D", "#E6B380", "#E4B282", "#D69D6D", "#CC9670", "#B48357", "#B17655", "#A7785D", "#AC7E58", "#AA7059", "#A07A5D", "#986F5B", "#92685E", "#8C655B"], "m": "#F5C9A4", "j": 0.118}, {"p": "10 Hour Wear Perfection Foundation", "b": "SEPHORA COLLECTION", "y": 2017, "n": 51, "v": 0.01295, "h": ["#EACDC3", "#DBBFB6", "#DEB39B", "#D6B1A1", "#D4B4A3", "#D3AEA2", "#D9B19C", "#D8AF95", "#D8B495", "#D2AC99", "#D5B095", "#DDAF8D", "#D4A494", "#D3AA91", "#D8A68A", "#D4A98D", "#CDA792", "#DCAA81", "#CFA88B", "#D5A683", "#CBA88B", "#D6AC80", "#D2A681", "#D9A778", "#D4A172", "#CBA178", "#C1987E", "#C69879", "#C69F77", "#C69576", "#CA9D6E", "#C79C6F", "#B37A66", "#B38665", "#AB7D68", "#AA7767", "#AE8162", "#A97E63", "#A57E63", "#A26F5F", "#9B6B61", "#926761", "#A56E4E", "#9A7057", "#A6744B", "#906D5B", "#8D665C", "#A07548", "#92694A", "#7B5E5B", "#6A4733"], "m": "#CBA178", "j": -0.243}, {"p": "4-In-1 Foundation Stick", "b": "PÜR", "y": 2021, "n": 18, "v": 0.0467, "h": ["#F4DFD2", "#F4CFB3", "#F0C2B3", "#F4C7A8", "#E9B7A6", "#E1B6A4", "#E8B789", "#D8A384", "#CEA177", "#C59568", "#B6814F", "#AB7642", "#7E503B", "#7B553C", "#624C41", "#6F462F", "#684035", "#6A4027"], "m": "#C59568", "j": 0.285}, {"p": "4-In-1 Love Your Selfie Longwear Foundation & Concealer", "b": "PÜR", "y": 2021, "n": 35, "v": 0.0392, "h": ["#F2E4D6", "#F0DFD6", "#ECE0D6", "#E5CAB0", "#E3C2B0", "#DCC4B0", "#DCC2AE", "#D9C3B1", "#E0C3A9", "#D3B29F", "#D6AE9A", "#CCB29C", "#CDB099", "#D2AE91", "#D3A78F", "#CDAD93", "#D2AF8D", "#CBA88C", "#CFA786", "#CFA783", "#C8A385", "#C99782", "#CB9E77", "#C5907B", "#C9986F", "#AC7B5A", "#AA7755", "#A16138", "#996140", "#643834", "#593C35", "#57302D", "#56332C", "#503630", "#47302C"], "m": "#CBA88C", "j": 0.157}, {"p": "4-in-1 Pressed Mineral Powder Foundation SPF 15", "b": "PÜR", "y": 2021, "n": 24, "v": 0.037, "h": ["#F6E8DA", "#F6E5D8", "#EDCFB9", "#ECD2B6", "#E7C5AD", "#DFBEA9", "#DBB698", "#D7AC90", "#D9AF8C", "#D9B389", "#D6A981", "#D4A069", "#CB8F68", "#C59068", "#C2885A", "#B8845B", "#B5794E", "#B17543", "#A86A3A", "#9C5437", "#7F4934", "#764630", "#6A3C2A", "#563229"], "m": "#CB8F68", "j": 0.172}, {"p": "Absolute Cover Foundation", "b": "Ofra Cosmetics", "y": 2020, "n": 12, "v": 0.0141, "h": ["#C9AC86", "#C9AD81", "#C5A783", "#C6A377", "#C5A472", "#B5977F", "#A58B69", "#9C774D", "#9A6E48", "#8D6B4A", "#7C6047", "#614C40"], "m": "#A58B69", "j": -0.223}, {"p": "Acne Solutions Liquid Makeup", "b": "Clinique", "y": 2017, "n": 15, "v": 0.02211, "h": ["#FEEAD6", "#F1BF9E", "#E5BD9F", "#DEB192", "#DDAB86", "#D7A582", "#D6A682", "#D09B73", "#C89B71", "#D38F57", "#C88852", "#BF7B43", "#B3743E", "#8F5435", "#995D2A"], "m": "#D09B73", "j": -0.03}, {"p": "Acne Solutions™ BB Cream SPF 40", "b": "Clinique", "y": 2021, "n": 5, "v": 0.01911, "h": ["#E0B095", "#C9A492", "#CC9B82", "#A96844", "#98603F"], "m": "#CC9B82", "j": -0.078}, {"p": "Adjustable Coverage Foundation", "b": "ULTA", "y": 2021, "n": 19, "v": 0.01119, "h": ["#FCEADE", "#FAE0D2", "#ECC9AE", "#EAC69A", "#F0B992", "#E3B79A", "#ECAD8C", "#E7B68D", "#EBA881", "#E7A983", "#E2AF7D", "#E59B74", "#D4A276", "#D79C6D", "#D68A67", "#D1946A", "#C58864", "#C47A5E", "#AD6B5A"], "m": "#E7A983", "j": 0.256}, {"p": "Age Defense BB Cream Broad Spectrum SPF 30", "b": "Clinique", "y": 2020, "n": 1, "v": null, "h": ["#D4AD97"], "m": "#D4AD97", "j": 0.086}, {"p": "Age Perfect Radiant Serum Foundation", "b": "L'Oréal", "y": 2021, "n": 14, "v": 0.02766, "h": ["#F2D1B0", "#F3CDAD", "#F4CFA7", "#F6CEA4", "#F5CB9F", "#F0C69D", "#F2C897", "#E2A97D", "#DEA96F", "#D99E68", "#CB894B", "#9F5C3B", "#984B2B", "#995429"], "m": "#E2A97D", "j": 0.194}, {"p": "Airbrush Flawless Longwear Foundation", "b": "Charlotte Tilbury", "y": 2021, "n": 39, "v": 0.0175, "h": ["#F6E4D6", "#F6E5D5", "#F1DECD", "#F2DFCC", "#F1DCC7", "#F2DDC6", "#F5DCC2", "#F1DAC5", "#F0DAC5", "#F0DAC2", "#F0D7C2", "#F5D2AF", "#EED0B3", "#EFCBAD", "#F7CCA4", "#F4C9A1", "#F2CBA3", "#EAC3A6", "#E3B489", "#DEB18D", "#DBAD89", "#DDAE85", "#D6A47E", "#D9A479", "#D19F78", "#D39D75", "#D19A73", "#D19871", "#CD946C", "#CA906F", "#C4916F", "#C18968", "#B17B63", "#B07A62", "#B47C5D", "#B1745D", "#B27C5B", "#A56C52", "#986752"], "m": "#DEB18D", "j": -0.034}, {"p": "Alight Clean Foundation", "b": "Pacifica", "y": 2021, "n": 24, "v": 0.03262, "h": ["#FDE9D4", "#F9D8B6", "#F5C9AC", "#F2CCA7", "#ECCAA7", "#ECC8A4", "#F1C09B", "#EBC097", "#EDB491", "#EDB688", "#E5BA90", "#E6AF76", "#E0AE70", "#DFA46A", "#D4A26F", "#CF9355", "#D28F4F", "#C98E48", "#A55F2D", "#9D5F2E", "#925A30", "#985127", "#834626", "#7C4024"], "m": "#E0AE70", "j": -0.164}, {"p": "All Day Luminous Weightless Foundation", "b": "NARS", "y": 2021, "n": 5, "v": 0.03347, "h": ["#F7E6D7", "#D9B88B", "#A57061", "#A77A5B", "#A26F4F"], "m": "#A57061", "j": 0.033}, {"p": "All Hours Longwear Natural Matte Foundation", "b": "Yves Saint Laurent", "y": 2017, "n": 31, "v": 0.01367, "h": ["#F7D8C4", "#EFC5AF", "#E6C4B1", "#E1C0B4", "#DFC0AD", "#D1AE9E", "#DDAF8D", "#E0AE89", "#D6AA90", "#D6AE8F", "#CCA290", "#D9A881", "#D0A989", "#D6A480", "#D59D78", "#CE9D7E", "#D89F72", "#D39C6F", "#CD9872", "#C49A7B", "#C69672", "#CC9059", "#B3886C", "#B48C6A", "#C6844B", "#C1814B", "#C28048", "#9F7A61", "#B1703D", "#995C43", "#7B4B38"], "m": "#CE9D7E", "j": -0.262}, {"p": "All Nighter Liquid Full Coverage Foundation", "b": "Urban Decay Cosmetics", "y": 2020, "n": 18, "v": 0.01593, "h": ["#E8BE9B", "#E5BD9D", "#DCB89C", "#DAB69A", "#DAB698", "#D3B28F", "#D0A487", "#D1A985", "#D6A07E", "#CEA182", "#D09B71", "#C79979", "#C89163", "#B27B4F", "#AC7453", "#A36849", "#995B3C", "#754631"], "m": "#CEA182", "j": 0.197}, {"p": "Almost Powder Makeup", "b": "Clinique", "y": 2021, "n": 3, "v": 0.0, "h": ["#F4F3F2", "#F4F3F1", "#F3F3F0"], "m": "#F4F3F1", "j": 0.079}, {"p": "Amazonian Clay BB Tinted Moisturizer Broad Spectrum SPF 20 Sunscreen", "b": "Tarte", "y": 2024, "n": 6, "v": 0.00596, "h": ["#F7E9DF", "#F1D5C9", "#F0D9C9", "#F1DBC7", "#EAD0BF", "#D1AE91"], "m": "#F1DBC7", "j": 0.155}, {"p": "Amazonian Clay Full Coverage Airbrush Foundation", "b": "Tarte", "y": 2021, "n": 7, "v": 0.01026, "h": ["#E6C191", "#E1B580", "#D79C77", "#D19F7B", "#DA9A72", "#D5A174", "#9D6338"], "m": "#D19F7B", "j": -0.087}, {"p": "Amazonian Clay Full Coverage Foundation SPF 15", "b": "Tarte", "y": 2019, "n": 38, "v": 0.02565, "h": ["#F6CC9D", "#F4C99C", "#F8C996", "#F1C491", "#F1C288", "#E7B382", "#EBB67B", "#E3AC7F", "#ECB275", "#E6AD74", "#E6A973", "#DEA877", "#E0A170", "#E5A769", "#E6A766", "#DEA169", "#DEA269", "#D9A16D", "#D3A46E", "#C89362", "#CC905C", "#CA8C52", "#C98950", "#C6844E", "#B37E4C", "#B27246", "#A76D49", "#A66C47", "#9A653E", "#A16536", "#9C613B", "#844F2E", "#7B4D2B", "#734132", "#704533", "#67442D", "#5D3B29", "#53332A"], "m": "#C89362", "j": 0.282}, {"p": "Aqua Foundation", "b": "Koh Gen Do", "y": 2020, "n": 8, "v": 0.00696, "h": ["#EDCFC3", "#E6CFB9", "#EBC7B1", "#DFC5AD", "#D7B191", "#D79A79", "#D2987C", "#C48F80"], "m": "#D7B191", "j": 0.236}, {"p": "Aquasurance Compact Foundation", "b": "J.Cat Beauty", "y": 2020, "n": 12, "v": 0.02151, "h": ["#FAD4AF", "#F9C8A2", "#F5BD91", "#EBB287", "#F6B07A", "#E39E6E", "#DF9463", "#D89662", "#CC8A54", "#C67F4E", "#A8633A", "#7B4835"], "m": "#DF9463", "j": 0.167}, {"p": "Argan Daily Defense Lotion SPF 30", "b": "Josie Maran", "y": 2021, "n": 2, "v": 0.0123, "h": ["#FCF9F6", "#EFD1B3"], "m": "#EFD1B3", "j": -0.183}, {"p": "Argan Matchmaker Serum Foundation", "b": "Josie Maran", "y": 2022, "n": 2, "v": 0.01846, "h": ["#E9D5C6", "#CF9D7E"], "m": "#CF9D7E", "j": -0.02}, {"p": "Authentik Skin Natural Luminous Foundation", "b": "ZOEVA", "y": 2019, "n": 38, "v": 0.03115, "h": ["#F3E6DA", "#EACFB9", "#EAC8A5", "#E5BEA2", "#E9BE97", "#E1BE9E", "#E9BD95", "#E7B894", "#E6B793", "#E8BA91", "#E9B98F", "#E8B88C", "#E2B590", "#E3B284", "#E8B37E", "#E7A87D", "#E1AB7F", "#E6A470", "#DDA278", "#D99A64", "#DD985F", "#D38D53", "#D28D53", "#CE7F49", "#DA7F3D", "#C57341", "#CD6D38", "#C96B38", "#C5692E", "#AD4A21", "#AA4C1D", "#A94D1D", "#A1411F", "#9F4221", "#76301B", "#6D281E", "#57241C", "#452722"], "m": "#D99A64", "j": -0.274}, {"p": "BACKSTAGE Face & Body Foundation", "b": "Dior", "y": 2024, "n": 39, "v": 0.01698, "h": ["#F8E5DA", "#F8E9D9", "#F4E1D3", "#F6E5D0", "#F4DDCE", "#F3DAC8", "#F3D8C6", "#F4D5C4", "#EFD4C0", "#EDCDBD", "#F3D2B4", "#F1D1B3", "#EDCBB4", "#EDC8B3", "#ECCBB0", "#ECC7AE", "#ECC8AD", "#EECBAB", "#EBCBAC", "#E9C4A9", "#E5C0AC", "#E5C1A6", "#E5C2A3", "#E3C1A1", "#DFB096", "#E1B28D", "#E2A986", "#DBA98B", "#D9A787", "#CA8C6F", "#C98B6F", "#C4886F", "#C58A6E", "#C1866B", "#B1715D", "#A96656", "#AC6752", "#A76757", "#956053"], "m": "#E9C4A9", "j": -0.207}, {"p": "BAREPRO Longwear Powder Foundation ", "b": "bareMinerals", "y": 2020, "n": 30, "v": 0.022, "h": ["#FCD3C1", "#FDD9C0", "#F6D8C4", "#FED9B6", "#F6D1AF", "#FBD2A8", "#F6CCA2", "#F6CC9C", "#E9B6A6", "#DEB8A5", "#F0C892", "#E7B995", "#E4B691", "#D9B09A", "#E3C08F", "#EFB87D", "#CEA896", "#D2A288", "#C89D87", "#DCA363", "#D29F5E", "#CF9454", "#C38654", "#B78059", "#B77F56", "#A17555", "#A77040", "#A16442", "#96613F", "#7A5542"], "m": "#EFB87D", "j": 0.11}, {"p": "BAREPRO Performance Wear Liquid Foundation Broad Spectrum SPF 20", "b": "bareMinerals", "y": 2017, "n": 26, "v": 0.02671, "h": ["#FBCDB0", "#F7C39D", "#F5C59D", "#F4C398", "#ECB591", "#E6A996", "#E6B295", "#D9AC95", "#EFAA7D", "#E7A984", "#DCAC88", "#E4A176", "#DFA97B", "#D8A381", "#C3957E", "#C88E6F", "#C4885C", "#AA673B", "#B26C32", "#AA6638", "#B56729", "#9E613B", "#8C5833", "#855637", "#8E441E", "#764D31"], "m": "#D8A381", "j": 0.147}, {"p": "BAREPRO Performance Wear Powder Foundation", "b": "bareMinerals", "y": 2021, "n": 34, "v": 0.02252, "h": ["#FCC8B2", "#FDCFAE", "#FBCDB0", "#F7C39D", "#F5C59D", "#F4C398", "#ECB591", "#E6A996", "#E6B295", "#D9AC95", "#EFAA7D", "#E7A984", "#EBAB7F", "#DCAC88", "#E4A176", "#DFA97B", "#D8A381", "#DD9F7A", "#D19F84", "#DC9C70", "#DB986C", "#C3957E", "#D79562", "#C88E6F", "#BE8A6F", "#C4885C", "#AA673B", "#B26C32", "#AA6638", "#B56729", "#8C5833", "#855637", "#8E441E", "#764D31"], "m": "#DD9F7A", "j": 0.281}, {"p": "BB Cream Tinted Moisturizer Broad Spectrum SPF20", "b": "Erborian", "y": 2020, "n": 2, "v": 0.00012, "h": ["#FDFDFD", "#F9F7F6"], "m": "#F9F7F6", "j": -0.105}, {"p": "BB Tinted Treatment 12-Hour Primer Broad Spectrum SPF 30 Sunscreen", "b": "Tarte", "y": 2024, "n": 10, "v": 0.0043, "h": ["#DDAF93", "#DDA07A", "#DCA07A", "#D99B76", "#D6A278", "#C59C82", "#C49A81", "#CB9476", "#D09B71", "#9B6D57"], "m": "#C59C82", "j": -0.078}, {"p": "Babassu Foundcealer Skincare Foundation Broad Spectrum SPF 20", "b": "Tarte", "y": 2021, "n": 27, "v": 0.02773, "h": ["#FBE3CF", "#EBCDAF", "#EBC8AE", "#EBC7AC", "#EAC5AD", "#E7C6A7", "#E6C2A8", "#E2C69E", "#E3C09C", "#E3B18F", "#DFB28F", "#DFB38E", "#D8B091", "#E3B282", "#DDB387", "#E0AA83", "#DCAB84", "#D8AD87", "#CD9B76", "#D29569", "#D49860", "#C88C5E", "#B87846", "#996040", "#72462F", "#6A3C27", "#5C3224"], "m": "#E3B282", "j": -0.018}, {"p": "BarePRO™ 24 hour Longwear Liquid Foundation with Mineral SPF 20 ", "b": "bareMinerals", "y": 2020, "n": 34, "v": 0.01528, "h": ["#FDD8C5", "#FDDDC4", "#EEC1B0", "#E8CBAC", "#E4C2B0", "#EDCBA6", "#EEC8A3", "#E0C4AD", "#E3C5A8", "#E1C8A8", "#E8C29F", "#E7C99A", "#E3C69B", "#DCC5A0", "#DBB29C", "#D2AD9A", "#DDAE87", "#D5A78D", "#CDA48D", "#D1AF86", "#D0A984", "#D9A873", "#D1AE7A", "#D2A877", "#CDA070", "#C2916F", "#C2906C", "#C79064", "#C88D5D", "#A57B5C", "#A66A49", "#AB6C38", "#B1712B", "#9C6638"], "m": "#D5A78D", "j": -0.186}, {"p": "Best Skin Ever Liquid Foundation", "b": "SEPHORA COLLECTION", "y": 2021, "n": 43, "v": 0.01823, "h": ["#EEDAC0", "#F0D3AA", "#F2CDA2", "#F2C594", "#EDC894", "#EDC390", "#E9BF90", "#D7B69B", "#E7BD8A", "#E3AF8A", "#E8B184", "#E9B280", "#E3B384", "#E1B085", "#DDB382", "#E5A77A", "#DFAB80", "#DEA380", "#D9AC85", "#DBA982", "#DAAC83", "#DEA678", "#D7A77E", "#DBA979", "#D9A372", "#D7A873", "#DA9E70", "#D3A06D", "#D09667", "#CF9C66", "#CA9368", "#C99064", "#C88E5E", "#C08D61", "#B07344", "#9F6C49", "#966844", "#866645", "#8A6140", "#805C3A", "#7A5A3C", "#7B5739", "#715035"], "m": "#DEA678", "j": -0.222}, {"p": "Beyond Matte Liquid Foundation", "b": "jane iredale", "y": 2021, "n": 18, "v": 0.02231, "h": ["#FCCDA5", "#F6C28E", "#F1BF91", "#F1B990", "#EAAC81", "#ECA77A", "#E3A775", "#D7995D", "#D49660", "#D3925F", "#C98966", "#C8834D", "#BE7C51", "#99543F", "#995F3F", "#905742", "#794D3F", "#73453A"], "m": "#D3925F", "j": -0.015}, {"p": "Beyond Perfecting Foundation + Concealer", "b": "Clinique", "y": 2016, "n": 33, "v": 0.02266, "h": ["#F7EADF", "#FEEAD6", "#F5E5D8", "#EFE3DA", "#F4DFCF", "#F1CFB3", "#F1C9AE", "#F2C9A9", "#F1BF9E", "#E5BD9F", "#E8BD99", "#E5B88D", "#E3B28E", "#DEB192", "#E1AB87", "#E2B185", "#E6AD7E", "#DDAB86", "#DBAC81", "#DCA27C", "#D6A682", "#DBA879", "#D9A374", "#D09B73", "#C89B71", "#CE9467", "#D7955B", "#C88852", "#B3743E", "#9A6D55", "#8F5435", "#995D2A", "#815641"], "m": "#E6AD7E", "j": -0.164}, {"p": "Beyond Perfecting Powder Foundation + Concealer", "b": "Clinique", "y": 2017, "n": 12, "v": 0.02348, "h": ["#FBEED9", "#F7C9B2", "#E5BD9F", "#E8BD99", "#DEB192", "#E3B58C", "#E2B185", "#DDAB86", "#DBA879", "#BF7B43", "#B3743E", "#995D2A"], "m": "#E2B185", "j": 0.102}, {"p": "Bienfait Teinté Beauty Balm Sunscreen Broad Spectrum SPF 30", "b": "Lancôme", "y": 2020, "n": 1, "v": null, "h": ["#D29F77"], "m": "#D29F77", "j": -0.038}, {"p": "Bio Base Pressed Foundation", "b": "W3LL PEOPLE", "y": 2020, "n": 6, "v": 0.00724, "h": ["#F7EAE5", "#F8E2D7", "#F1E0DA", "#F3DCD3", "#EFC9B7", "#DDA389"], "m": "#F3DCD3", "j": 0.2}, {"p": "Bird's Nest Blurring Beauty Mousse CC Cream", "b": "Pretty Vulgar", "y": 2019, "n": 2, "v": 0.01389, "h": ["#AF8B74", "#7E5650"], "m": "#7E5650", "j": 0.12}, {"p": "Black Label Detox BB Beauty Balm", "b": "Dr. Jart+", "y": 2020, "n": 1, "v": null, "h": ["#DBC1B7"], "m": "#DBC1B7", "j": -0.113}, {"p": "Blemish Rescue™ Salicylic Acid Loose Powder Foundation ", "b": "bareMinerals", "y": 2021, "n": 18, "v": 0.01297, "h": ["#F2CAA4", "#E4A887", "#DC9C78", "#E1A56C", "#D49A77", "#D09677", "#D49B6C", "#D09670", "#CF9770", "#D09B6D", "#D19369", "#D69664", "#D59B5C", "#9D6E43", "#976841", "#9A583D", "#9F5D34", "#915C42"], "m": "#D09B6D", "j": 0.199}, {"p": "Blur Liquid Matte Foundation", "b": "MILK MAKEUP", "y": 2021, "n": 18, "v": 0.01403, "h": ["#F8CBA7", "#EDC9AD", "#F3C59E", "#ECBFA3", "#E7AE91", "#D1AF7B", "#DC976F", "#D4A173", "#D2AB70", "#C49A7B", "#CDA471", "#CD9271", "#CC986C", "#AD7659", "#AC785A", "#AC6A47", "#926357", "#936051"], "m": "#C49A7B", "j": 0.183}, {"p": "Born This Way Foundation", "b": "Too Faced", "y": 2017, "n": 30, "v": 0.03095, "h": ["#EDC9B2", "#E4C1A7", "#E5C79F", "#E5BF9D", "#E4C09C", "#DBB096", "#D7B096", "#E4AD88", "#D2AB91", "#D7A98C", "#DEA681", "#D6A27B", "#D1A57C", "#CC9F7B", "#D6966B", "#C49977", "#C38D67", "#C08C64", "#AF7662", "#B27956", "#9E6C5D", "#AE724D", "#AC7348", "#A6704B", "#92603B", "#744927", "#694220", "#5E3A28", "#64391D", "#462B21"], "m": "#C49977", "j": -0.068}, {"p": "Born This Way Matte 24 Hour Foundation", "b": "Too Faced", "y": 2021, "n": 28, "v": 0.02306, "h": ["#F3B98C", "#EFB08B", "#EDAF84", "#DAA27B", "#DC976D", "#D9945A", "#D48B5B", "#D58352", "#C07850", "#AE6C4D", "#B9703E", "#B86C37", "#B56E39", "#A86744", "#A86336", "#A45730", "#985136", "#9E4D1E", "#924221", "#8F461F", "#814424", "#863D19", "#774025", "#763924", "#773E20", "#6D3A26", "#6E3522", "#633A28"], "m": "#A86336", "j": -0.127}, {"p": "Born This Way Pressed Powder Foundation", "b": "Too Faced", "y": 2020, "n": 21, "v": 0.01823, "h": ["#F1DDC5", "#F2D3BF", "#EAD1B2", "#E9CBAF", "#E5CBB2", "#E5C3A7", "#E7C7A1", "#E8C09D", "#DEBE98", "#D5B390", "#CC9F80", "#CA9F7C", "#C9A37C", "#CB9B77", "#CAA06E", "#C28F72", "#C49069", "#AA775A", "#9A6B55", "#9A6B4F", "#7C5649"], "m": "#CC9F80", "j": 0.109}, {"p": "Born This Way Undetectable Medium-to-Full Coverage Foundation", "b": "Too Faced", "y": 2018, "n": 28, "v": 0.04217, "h": ["#FFDBBA", "#F8D5B5", "#F3CAAE", "#EFC6A8", "#F4C3A2", "#F1BF9D", "#ECBF9B", "#E8C199", "#E9C096", "#E8B087", "#DCAB83", "#E2A478", "#D99C6F", "#D8A06F", "#C7865C", "#C1854C", "#B17753", "#B57849", "#B66D36", "#A25E41", "#A85F37", "#99593C", "#894C26", "#7A3B25", "#633624", "#6B3019", "#5A2D23", "#502F27"], "m": "#C7865C", "j": -0.216}, {"p": "Born This Way Undetectable Medium-to-Full Coverage Powder Foundation", "b": "Too Faced", "y": 2021, "n": 14, "v": 0.0208, "h": ["#F4D4B9", "#EFD8AF", "#EDD1AC", "#E5CEAC", "#EACA9B", "#E7BF92", "#D7B586", "#CDAB7E", "#C79B6E", "#C6A16D", "#C69767", "#A67148", "#9E6A44", "#8F5F3F"], "m": "#CDAB7E", "j": -0.18}, {"p": "Born To Glow Naturally Radiant Foundation", "b": "NYX Professional Makeup", "y": 2021, "n": 44, "v": 0.03456, "h": ["#F9DCD3", "#FBD3AF", "#F0CEB3", "#ECC5A8", "#E3B9A7", "#E5B798", "#E2B49A", "#D8B5A0", "#DAB69C", "#DAB28D", "#D4B28D", "#D9A381", "#DBA778", "#D39C7E", "#CB9A79", "#CA9E79", "#CF956D", "#C29172", "#C2956B", "#BF8A65", "#BE855F", "#B38764", "#B9845E", "#B5845B", "#B77D55", "#AF7045", "#AA6F4A", "#A16948", "#A26D45", "#A8693E", "#9A6549", "#925D3D", "#8D5E3A", "#8C5833", "#7A4F33", "#6E4633", "#704B31", "#674632", "#653B2A", "#653E23", "#5A382A", "#57352D", "#57392B", "#513228"], "m": "#B9845E", "j": -0.296}, {"p": "Bounce™ Liquid Whip Long Wear Foundation", "b": "beautyblender", "y": 2018, "n": 36, "v": 0.04991, "h": ["#FCF0E5", "#FCEDD8", "#FBE6D6", "#F5DBC1", "#F0C2A9", "#F0C3A6", "#EEC5A2", "#E3C2A8", "#ECC49B", "#E2C099", "#DCB290", "#E4B488", "#E8B77D", "#E2B07E", "#E8B172", "#E4AA74", "#D9A176", "#D8A776", "#D3A778", "#D29D74", "#DA9762", "#CE9160", "#AE7955", "#B9773D", "#A8723D", "#A46B3C", "#A06C38", "#906131", "#905A2E", "#73491E", "#6F3A1E", "#723C1B", "#6B3E0D", "#532E15", "#542911", "#3A2115"], "m": "#D3A778", "j": 0.172}, {"p": "Bye Bye Foundation Full Coverage Moisturizer with SPF 50+", "b": "It Cosmetics", "y": 2021, "n": 12, "v": 0.03883, "h": ["#F9EFE3", "#FCEBDB", "#FBE6D1", "#F6CEAB", "#EEC7A0", "#F2B09A", "#E0AE86", "#E6A77C", "#E1965E", "#C6713E", "#9E502B", "#85412F"], "m": "#E0AE86", "j": 0.099}, {"p": "Bye Bye Foundation Oil-Free Matte Full Coverage Moisturizer with SPF 50+", "b": "It Cosmetics", "y": 2020, "n": 12, "v": 0.01199, "h": ["#EFD4B7", "#ECC7A9", "#E9C29C", "#E2B693", "#EBB684", "#D8AC88", "#D6AC87", "#D5A981", "#C18F67", "#C48F62", "#C3845C", "#A56741"], "m": "#D6AC87", "j": 0.123}, {"p": "Bye Bye Foundation Powder", "b": "It Cosmetics", "y": 2021, "n": 6, "v": 0.01036, "h": ["#F2C79D", "#ECB88D", "#DCB28E", "#DEAE7E", "#BF8858", "#BF8153"], "m": "#DEAE7E", "j": 0.168}, {"p": "Bye Bye Lines Sheer Liquid Foundation", "b": "It Cosmetics", "y": 2020, "n": 4, "v": 0.0104, "h": ["#FAEDE0", "#EDCEB6", "#EEB68F", "#D9AD89"], "m": "#EEB68F", "j": -0.025}, {"p": "Bye Bye Redness Neutralizing Color-Correcting Cream", "b": "It Cosmetics", "y": 2021, "n": 3, "v": 0.00204, "h": ["#E3B2A0", "#DCAF99", "#D19F85"], "m": "#DCAF99", "j": 0.041}, {"p": "CC+ Cream Illumination SPF 50+", "b": "It Cosmetics", "y": 2017, "n": 11, "v": 0.03831, "h": ["#F9EFE3", "#FCEBDB", "#F6CEAB", "#EEC7A0", "#F1C09B", "#E0AE86", "#E6A77C", "#E1965E", "#C6713E", "#9E502B", "#85412F"], "m": "#E0AE86", "j": -0.216}, {"p": "CC+ Cream Oil-Free Matte with SPF 40", "b": "It Cosmetics", "y": 2021, "n": 11, "v": 0.00674, "h": ["#DBAE8B", "#D0AC92", "#CBAE8F", "#D4A885", "#CBA387", "#C8A989", "#D0A679", "#B59373", "#A67B60", "#B17B49", "#A37051"], "m": "#C8A989", "j": -0.231}, {"p": "CC+ Cream with SPF 50+", "b": "It Cosmetics", "y": 2019, "n": 10, "v": 0.03595, "h": ["#F9EFE3", "#FCEBDB", "#FBE6D1", "#F6CEAB", "#EEC7A0", "#F1C09B", "#E6A77C", "#E1965E", "#C6713E", "#85412F"], "m": "#F1C09B", "j": 0.101}, {"p": "COMPLEXION RESCUE™ Tinted Moisturizer with Hyaluronic Acid and Mineral SPF 30", "b": "bareMinerals", "y": 2020, "n": 20, "v": 0.01685, "h": ["#ECD0C4", "#F5D4B6", "#EBCBAC", "#E2C4B2", "#DCBBAF", "#D6ADA1", "#D4AB9A", "#DEAE88", "#D0A993", "#D9A986", "#D3A78A", "#CAA293", "#D9A480", "#D3A886", "#CB9D84", "#C5937A", "#A47465", "#9C6351", "#8B624F", "#74544E"], "m": "#D3A78A", "j": -0.017}, {"p": "Can't Stop Won't Stop Foundation", "b": "NYX Professional Makeup", "y": 2021, "n": 36, "v": 0.02364, "h": ["#EEC9B5", "#F1D3B1", "#E1C3A9", "#D7C3AB", "#D8B69A", "#CDB2A1", "#D5B398", "#CFB59C", "#CFB18D", "#CAB08F", "#CAA181", "#CDA77A", "#BE9D7B", "#BF9878", "#BA9173", "#B98E6A", "#B28F71", "#B3936C", "#B08662", "#A78766", "#B28359", "#A9835F", "#A77E58", "#9E7654", "#9B704F", "#9D6B47", "#936B4D", "#946F4A", "#906245", "#92623B", "#7E6147", "#6F4C37", "#6A4A3A", "#6A4A39", "#61493A", "#5E432D"], "m": "#B08662", "j": 0.039}, {"p": "Celebration Foundation Illumination", "b": "It Cosmetics", "y": 2021, "n": 7, "v": 0.02429, "h": ["#FDE9DA", "#FDE4D1", "#FCD5B6", "#EAB890", "#F6AE84", "#E59A70", "#AE6545"], "m": "#EAB890", "j": 0.159}, {"p": "Celebration Full Coverage Powder Foundation", "b": "It Cosmetics", "y": 2021, "n": 7, "v": 0.01805, "h": ["#FDECE1", "#FAE4D2", "#F9C49B", "#F3C39D", "#F7B893", "#E69664", "#C17A59"], "m": "#F3C39D", "j": 0.081}, {"p": "Changemaker Supercharged Micellar Foundation", "b": "Bite Beauty", "y": 2020, "n": 28, "v": 0.01152, "h": ["#EEC8B5", "#EDC2AC", "#EBC3A9", "#EBB29A", "#E9B29B", "#E8B298", "#E8B193", "#E3B094", "#DCA98F", "#D9A692", "#DCA88E", "#CC9D7D", "#CD997B", "#CA977C", "#CA947B", "#C6927B", "#C79376", "#C28F79", "#C9896F", "#C48C74", "#B8876C", "#B47C64", "#B17662", "#AC7863", "#A8705F", "#A16F60", "#976A62", "#795853"], "m": "#CA947B", "j": 0.032}, {"p": "Chubby in the Nude Foundation Stick", "b": "Clinique", "y": 2017, "n": 2, "v": 0.00049, "h": ["#CF9B7C", "#C99272"], "m": "#C99272", "j": 0.036}, {"p": "Clay Stick Foundation", "b": "Tarte", "y": 2021, "n": 3, "v": 0.01363, "h": ["#C8794A", "#954834", "#793223"], "m": "#954834", "j": -0.118}, {"p": "Clean Fresh Skin Milk Foundation", "b": "CoverGirl", "y": 2021, "n": 13, "v": 0.01911, "h": ["#F6E4D7", "#EFC6A8", "#EBC1A4", "#E7BEA2", "#EAC29E", "#E9BA98", "#DFB390", "#CEA17F", "#BF8A64", "#B0835C", "#AE815A", "#A67E59", "#9C765D"], "m": "#DFB390", "j": -0.282}, {"p": "Clean Glowing Skin Foundation", "b": "SEPHORA COLLECTION", "y": 2021, "n": 20, "v": 0.01448, "h": ["#EBC7B3", "#ECCCAB", "#E5C1A7", "#E5C3A0", "#E3B3A0", "#DCA98D", "#DCAC8B", "#D3A27F", "#CFA07A", "#CA9B7D", "#C99978", "#C79E79", "#C29179", "#B48464", "#AB7A66", "#A87C65", "#A67460", "#9B705B", "#956F60", "#76564D"], "m": "#C99978", "j": -0.038}, {"p": "Clear Complexion Make Myself Clear Makeup", "b": "Almay", "y": 2021, "n": 8, "v": 0.01536, "h": ["#EAC0A0", "#E7B692", "#CEA48B", "#CF9D82", "#CE9782", "#D4977B", "#CA917B", "#904D28"], "m": "#CE9782", "j": -0.171}, {"p": "Color Control Cushion Compact Broad Spectrum SPF 50+", "b": "AMOREPACIFIC", "y": 2020, "n": 5, "v": 0.00259, "h": ["#E3BEAC", "#DDB498", "#D8AA8E", "#D5A988", "#D19B79"], "m": "#D8AA8E", "j": -0.055}, {"p": "ColorStay Full Cover Foundation", "b": "Revlon", "y": 2018, "n": 11, "v": 0.01765, "h": ["#FEE3D2", "#F5CCAE", "#ECCDB0", "#ECC29D", "#E9B88E", "#E5BA90", "#E4B78D", "#DCA57C", "#DE9F74", "#D19660", "#945A3A"], "m": "#E5BA90", "j": 0.212}, {"p": "ColorStay Light Cover Liquid Foundation", "b": "Revlon", "y": 2021, "n": 7, "v": 0.00917, "h": ["#E7B094", "#DFB891", "#E0AB8B", "#D6B28C", "#D6A67E", "#BD8863", "#B07646"], "m": "#D6B28C", "j": -0.16}, {"p": "ColorStay Makeup For Combo/Oily Skin", "b": "Revlon", "y": 2021, "n": 14, "v": 0.00497, "h": ["#F9CAAC", "#F8C6A1", "#E6BBAB", "#F2BD98", "#F1B396", "#E9B19C", "#E3AD8D", "#DCA787", "#E1A581", "#E3A87E", "#D79F86", "#D5A287", "#C69072", "#BA8468"], "m": "#DCA787", "j": -0.265}, {"p": "ColorStay Makeup For Normal/Dry Skin", "b": "Revlon", "y": 2021, "n": 11, "v": 0.01496, "h": ["#E6BBAB", "#F2BD98", "#F1B396", "#E9B19C", "#E3AD8D", "#DCA787", "#D5A287", "#CB906E", "#C69072", "#BA8468", "#A74E18"], "m": "#DCA787", "j": -0.131}, {"p": "Complexion Rescue Hydrating Foundation Stick Broad Spectrum SPF 25", "b": "bareMinerals", "y": 2019, "n": 18, "v": 0.0315, "h": ["#FCD0AF", "#F3C1A6", "#FBC79B", "#E6B9A2", "#EDB497", "#D9A58D", "#DAAC87", "#DAA585", "#E2A272", "#D79C72", "#D79371", "#CD9568", "#B17953", "#996A46", "#86563F", "#844D32", "#674036", "#71422B"], "m": "#D79C72", "j": -0.124}, {"p": "Conceal & Define Full Coverage Foundation", "b": "Makeup Revolution", "y": 2021, "n": 35, "v": 0.03803, "h": ["#F2F2F2", "#F9ECE2", "#FED2B6", "#FED8B3", "#FDCDAD", "#F3D4B7", "#F7D7B0", "#ECC7BA", "#F5CEB0", "#F4D2AF", "#F1DBB1", "#DEC1B3", "#FDBE8E", "#E1CDAA", "#F0C698", "#E9C39C", "#D4C2AE", "#E6B896", "#E8B68B", "#D2B89B", "#DCA67F", "#E0AC7B", "#E2A672", "#BB8D68", "#AE7651", "#B86441", "#B7633B", "#AB7447", "#A26B44", "#AA533A", "#916548", "#914338", "#58403C", "#683320", "#582E23"], "m": "#E6B896", "j": 0.097}, {"p": "Conceal & Define Satte Matte Powder Foundation", "b": "Makeup Revolution", "y": 2021, "n": 12, "v": 0.00796, "h": ["#F9EFE4", "#F5E9E0", "#F4E7DB", "#F7E7D4", "#F7E5D3", "#F5E3D3", "#F4E0D2", "#F6D2B3", "#F3CA9D", "#F2C599", "#E2B284", "#E4A272"], "m": "#F4E0D2", "j": 0.034}, {"p": "Conceal & Glow Foundation", "b": "Makeup Revolution", "y": 2021, "n": 7, "v": 0.04035, "h": ["#F1CDB4", "#EDCCB3", "#EEC2AF", "#D8AB8E", "#DEA884", "#D88B5A", "#533730"], "m": "#D8AB8E", "j": 0.17}, {"p": "Conceal & Hydrate Foundation", "b": "Makeup Revolution", "y": 2021, "n": 7, "v": 0.02243, "h": ["#ECCBB7", "#E6CBB7", "#E9CAB3", "#DDBEAC", "#E8BE9E", "#D8A883", "#9A5B32"], "m": "#DDBEAC", "j": 0.099}, {"p": "Conceal + Perfect 2-in-1 Foundation + Concealer", "b": "Milani", "y": 2021, "n": 21, "v": 0.02213, "h": ["#F2DFCF", "#F9D1B8", "#F9D6B7", "#F8D6A9", "#F1C5AA", "#EECCA9", "#E9C7A3", "#F3C798", "#EDC39B", "#EDBE9A", "#EBB78C", "#D7A67B", "#DCA674", "#E0A36C", "#D99C6D", "#D29560", "#C28E64", "#C38353", "#A76D47", "#985B37", "#835235"], "m": "#EBB78C", "j": -0.056}, {"p": "Conceal + Perfect Smooth Finish Cream-To-Powder Foundation", "b": "Milani", "y": 2021, "n": 22, "v": 0.02716, "h": ["#FAC3A4", "#ECC6AF", "#EDBDA7", "#E5B8A5", "#F1AE97", "#EFA685", "#DBB294", "#DAA88D", "#D09D7E", "#D9A172", "#C18F74", "#BF9270", "#C48062", "#BE8966", "#D5824E", "#C18561", "#B3754C", "#926146", "#9C5D30", "#7F4E3D", "#6A4538", "#50342F"], "m": "#BF9270", "j": 0.188}, {"p": "Cool AF Lava Water Foundation", "b": "Pretty Vulgar", "y": 2021, "n": 3, "v": 0.00393, "h": ["#C89274", "#AD7566", "#9C6961"], "m": "#AD7566", "j": -0.2}, {"p": "Cover Creme Full Coverage Foundation", "b": "Dermablend", "y": 2021, "n": 18, "v": 0.01336, "h": ["#F4CDAA", "#F9CF99", "#FBD494", "#DDAF95", "#E8B67E", "#DCAD89", "#E5AF7E", "#E7B578", "#DC9E6A", "#C6997C", "#D0A46F", "#DAA764", "#C68D5D", "#B58866", "#C48147", "#AF7E48", "#A87144", "#945B3C"], "m": "#C6997C", "j": -0.286}, {"p": "Coverage Foundation", "b": "The Ordinary", "y": 2021, "n": 19, "v": 0.03039, "h": ["#F4E8D7", "#F7E5D3", "#F4E8D6", "#F3E7D5", "#EDD6B7", "#EDD5B3", "#EFD3AE", "#E9D0B2", "#EDD6A9", "#EED6A8", "#ECD3A9", "#E8D1A7", "#EAC596", "#CCA16A", "#C59264", "#B47D57", "#9A6D4E", "#98674A", "#6F4F3D"], "m": "#EED6A8", "j": -0.246}, {"p": "Creme Starter Kit", "b": "Au Naturale", "y": 2021, "n": 5, "v": 0.04051, "h": ["#DDC2AD", "#D5A587", "#C29679", "#976046", "#593B32"], "m": "#C29679", "j": 0.133}, {"p": "Custom Cover Drops", "b": "COVER FX", "y": 2021, "n": 23, "v": 0.02601, "h": ["#F8E3D4", "#F6C8BA", "#F7D1AD", "#EBC0B0", "#EAC6AC", "#EEC3A0", "#EDAE99", "#D7B48B", "#DBA67E", "#CCA48B", "#D4AE7F", "#C59C83", "#C49777", "#C49E72", "#CA956C", "#BE9376", "#AA7F64", "#B57F4D", "#9E6C4D", "#A5733F", "#956345", "#835839", "#61443A"], "m": "#C59C83", "j": -0.023}, {"p": "Designer Lift Smoothing Firming Full Coverage Foundation with SPF 20", "b": "Armani Beauty", "y": 2021, "n": 5, "v": 0.00129, "h": ["#E4B98F", "#E3B07B", "#DAAB76", "#DCA771", "#D0A274"], "m": "#DAAB76", "j": -0.203}, {"p": "Diamond Powder Foundation", "b": "Winky Lux", "y": 2020, "n": 4, "v": 0.0129, "h": ["#FAE1CF", "#FBBD95", "#FAB48D", "#DE875E"], "m": "#FAB48D", "j": 0.001}, {"p": "Dior Airflash Spray Foundation", "b": "Dior", "y": 2021, "n": 25, "v": 0.00769, "h": ["#F7CBA6", "#EFC1AA", "#E9BEA6", "#EFBCA0", "#E7B298", "#ECB091", "#DFA385", "#DFA985", "#E0A481", "#E4A37A", "#CDA38F", "#DFA47B", "#CEA28C", "#C4B093", "#DBA079", "#C6A38D", "#D99B7A", "#D09D82", "#D9A373", "#D3A274", "#AF9174", "#AD896F", "#A78466", "#A17C6B", "#9D6A50"], "m": "#CEA28C", "j": -0.209}, {"p": "Dior Forever Matte Foundation", "b": "Dior", "y": 2020, "n": 24, "v": 0.00737, "h": ["#E5C3B4", "#E4C2B3", "#E4C0B1", "#E2C1AC", "#E0B6AA", "#DCADA0", "#E1AE98", "#DBAF9C", "#E0AF96", "#DAAD9A", "#DDA792", "#D7A697", "#DBA992", "#D7A995", "#D1A899", "#D5A591", "#D5AD91", "#D6A189", "#CC9683", "#C69787", "#AA7E72", "#AE7D6D", "#A47970", "#8F6964"], "m": "#DBA992", "j": 0.118}, {"p": "Dior Forever Skin Glow Foundation", "b": "Dior", "y": 2019, "n": 21, "v": 0.00767, "h": ["#E5C3B4", "#E4C2B3", "#E4C0B1", "#E2C1AC", "#E0B6AA", "#DCADA0", "#DBAF9C", "#DAAD9A", "#D7A697", "#DBA992", "#D7A995", "#D1A899", "#D5AD91", "#D5A591", "#D2A08C", "#D1A68A", "#D29B86", "#C69787", "#AA7E72", "#99736E", "#8F6964"], "m": "#D7A995", "j": -0.032}, {"p": "Diorskin Forever Perfect Matte Powder Foundation", "b": "Dior", "y": 2024, "n": 7, "v": 0.00247, "h": ["#F4C9B8", "#F6C9B3", "#E6B7A7", "#E4B7A0", "#E1B2A2", "#D9AE97", "#D7A894"], "m": "#E4B7A0", "j": -0.071}, {"p": "Diorskin Forever Undercover Foundation", "b": "Dior", "y": 2018, "n": 1, "v": null, "h": ["#FCC699"], "m": "#FCC699", "j": -0.119}, {"p": "Double Duty Beauty Shape Tape Pressed Powder", "b": "Tarte", "y": 2021, "n": 15, "v": 0.02865, "h": ["#FED1B9", "#F5C19D", "#F5B491", "#F2B891", "#EDA87E", "#E8A973", "#D69775", "#EC975E", "#DF9D6B", "#E79B62", "#CA8050", "#A96B46", "#80523D", "#7E4D32", "#6D4632"], "m": "#EC975E", "j": 0.078}, {"p": "Double Wear Light Soft Matte Hydra Makeup", "b": "Estée Lauder", "y": 2018, "n": 17, "v": 0.00934, "h": ["#D0A88B", "#D8A97F", "#D1A985", "#D4A881", "#C09B80", "#CC9C74", "#C1977E", "#C79677", "#C59376", "#D19C68", "#C49568", "#C0895F", "#B57B56", "#A97048", "#B16B31", "#A26336", "#844F37"], "m": "#C59376", "j": -0.083}, {"p": "Double Wear Maximum Cover Camouflage Makeup for Face and Body SPF 15", "b": "Estée Lauder", "y": 2020, "n": 15, "v": 0.01045, "h": ["#E0BD9B", "#DDAF95", "#DCB88E", "#DCAB81", "#CBAC82", "#CB9D7B", "#D6A268", "#D09B67", "#CAA466", "#B7956F", "#B4935F", "#B89158", "#B78E4E", "#A27533", "#9C6E35"], "m": "#D09B67", "j": -0.247}, {"p": "Double Wear Stay In Place Matte Powder Foundation", "b": "Estée Lauder", "y": 2020, "n": 37, "v": 0.01642, "h": ["#FEECDD", "#FDE9D7", "#FEE3D3", "#FEE9D0", "#FBE3D0", "#FDE2B8", "#FCDBB7", "#FEDCB5", "#FED9B3", "#F3D8BA", "#FAD6B2", "#F6D2B2", "#F8D0AD", "#FDD5A7", "#FCCFA6", "#FECFA1", "#F6CCA2", "#FCC69A", "#FEC895", "#EDBFA5", "#FDCA90", "#FACE91", "#FBC58E", "#F0BE87", "#EFBE83", "#EEB378", "#E8A76D", "#E5A96D", "#E2A06E", "#D2A27C", "#E7A366", "#DCA167", "#E09256", "#DE9A4A", "#C68253", "#9E613B", "#96583E"], "m": "#FEC895", "j": -0.229}, {"p": "Double Wear Stay-in-Place Makeup", "b": "Estée Lauder", "y": 2021, "n": 52, "v": 0.01898, "h": ["#FADAB6", "#EFC99A", "#DFC19F", "#D8BAA2", "#DEC094", "#DCB98B", "#D9B386", "#D5A287", "#D6AB73", "#DFA566", "#C29F82", "#D7A46B", "#BD9F7A", "#C0A075", "#C39571", "#C9A267", "#C8A264", "#C3965B", "#C49059", "#B69262", "#C69051", "#C19B55", "#CC9449", "#B08E63", "#C78848", "#B78A51", "#BE864A", "#B28B54", "#B98C4B", "#B68F4C", "#BA7F45", "#B18A49", "#B08146", "#AA7D49", "#A17C47", "#AC6F38", "#A76834", "#966936", "#946737", "#915E39", "#8E663A", "#916837", "#915C31", "#89632E", "#8A5E2C", "#87522E", "#7F5533", "#744C30", "#794829", "#824F1F", "#6C422E", "#623C26"], "m": "#BE864A", "j": 0.277}, {"p": "Dream Radiant Liquid Foundation", "b": "Maybelline", "y": 2020, "n": 12, "v": 0.03304, "h": ["#FEF7EB", "#FDEEE1", "#FBE7DA", "#FBE3D1", "#F0D1B5", "#E8CEB5", "#EDC6A5", "#E5C099", "#D9B98B", "#D3A97D", "#C39571", "#6B4D34"], "m": "#EDC6A5", "j": 0.245}, {"p": "Dream Urban Cover Flawless Coverage Foundation SPF 50", "b": "Maybelline", "y": 2021, "n": 14, "v": 0.0371, "h": ["#F2E7DD", "#F3EADB", "#EBDDD3", "#E3D1B8", "#DBC2A3", "#D1B395", "#CBB592", "#CFB58D", "#CAAA83", "#A78A62", "#AC8750", "#9F7E56", "#7F613D", "#684F39"], "m": "#CFB58D", "j": 0.12}, {"p": "Dreamskin Fresh & Perfect Cushion Broad Spectrum SPF 50", "b": "Dior", "y": 2024, "n": 4, "v": 0.0022, "h": ["#F3BA98", "#EFAF83", "#E49E75", "#DC9E7D"], "m": "#E49E75", "j": -0.14}, {"p": "Dual Finish Multi-Tasking Lightweight Pressed Powder Foundation", "b": "Lancôme", "y": 2021, "n": 25, "v": 0.02995, "h": ["#F8E3D3", "#F6E3D4", "#F1D1B9", "#F3D2B4", "#F2CAB0", "#F0CDB1", "#F1CAB0", "#F5CDAC", "#F2CFA7", "#F2C49C", "#F0C49A", "#F3C094", "#F0B882", "#EEB683", "#ECAA7F", "#E2A575", "#CF9667", "#D58D59", "#D08453", "#C57D4A", "#B36A40", "#B45926", "#AE5524", "#A04C1D", "#833C1D"], "m": "#F0B882", "j": 0.282}, {"p": "Effortless Effect Foundation", "b": "ULTA", "y": 2021, "n": 25, "v": 0.03602, "h": ["#EBE1D2", "#E2D0BA", "#E1CAB7", "#E1C9B1", "#E2C7AB", "#E3C5A9", "#E0CBAC", "#DDBD9C", "#E3C590", "#DFB988", "#D7B48E", "#DAB88B", "#D6B389", "#D4AA7E", "#D3A66B", "#D19C66", "#C3925B", "#B38452", "#AF7B43", "#A06939", "#7B533D", "#70442B", "#713F27", "#5E4030", "#62392A"], "m": "#D6B389", "j": 0.167}, {"p": "Encore Pressed Powder Foundation", "b": "Hynt Beauty", "y": 2020, "n": 6, "v": 0.01677, "h": ["#F3D9B2", "#F7CF9A", "#F8C795", "#EDC298", "#D79E63", "#B27448"], "m": "#EDC298", "j": 0.13}, {"p": "Essential High Coverage Crème Foundation", "b": "Jouer Cosmetics", "y": 2019, "n": 46, "v": 0.01312, "h": ["#E2C5B6", "#DFC4B6", "#E2C0AF", "#E3C1AE", "#DEC0AF", "#DFC1AB", "#E2C3A7", "#DDBFAC", "#E0BFA7", "#E1C0A5", "#DDBEA8", "#DBBEAA", "#DFBEA6", "#D6B9A8", "#D8BBA6", "#D4B6A9", "#D9B2A0", "#D7B09D", "#D9B49A", "#DAB298", "#D7B197", "#E0AE8C", "#D4B198", "#DDB08D", "#D7A68A", "#C59380", "#C5957E", "#C4967D", "#C3947C", "#C39479", "#C39579", "#B08777", "#AF7F66", "#AD7763", "#B0785C", "#AA7962", "#AD775F", "#A77264", "#9D766A", "#A47961", "#97746A", "#9D7763", "#957167", "#927269", "#937067", "#765C56"], "m": "#DDB08D", "j": -0.03}, {"p": "Even Better Glow Light Reflecting Makeup Broad Spectrum SPF 15", "b": "Clinique", "y": 2021, "n": 24, "v": 0.01653, "h": ["#F1C5A8", "#F9C096", "#EEC09D", "#E2B183", "#EDAB76", "#D9A784", "#DBA67F", "#D7A580", "#D99F6F", "#D39D6E", "#D59566", "#D29569", "#CC996F", "#C48A63", "#CA8B5C", "#CB8F59", "#C78A4F", "#BF7A4E", "#AF7342", "#C1772E", "#B16A35", "#945936", "#975929", "#7E4725"], "m": "#CC996F", "j": -0.137}, {"p": "Even Better Makeup Broad Spectrum SPF 15", "b": "Clinique", "y": 2017, "n": 51, "v": 0.02399, "h": ["#F6E8DD", "#F5E5D8", "#EFE3DA", "#F4DFCF", "#EECCB9", "#F1CFB3", "#F1C9AE", "#F1BF9E", "#E5B59F", "#E5BD9F", "#E8BD99", "#DEB192", "#E5B58B", "#E8B483", "#E1AB89", "#E2B185", "#DCB08A", "#E1AD84", "#DDAB86", "#D7A582", "#D6A682", "#DBA879", "#DDA477", "#DEA673", "#D59C71", "#D09B73", "#DB9467", "#C89B71", "#D49263", "#CE9467", "#D29560", "#D7955B", "#C99567", "#C88852", "#BF8459", "#C58546", "#B57F53", "#BA754C", "#BA7A4C", "#BF7B43", "#9B6E56", "#B3743E", "#AC7044", "#A56540", "#A0663C", "#8F5435", "#995D2A", "#815641", "#845134", "#704C3B", "#654134"], "m": "#D09B73", "j": -0.242}, {"p": "Face Glow Foundation", "b": "Natasha Denona", "y": 2020, "n": 2, "v": 0.01324, "h": ["#9F8977", "#916532"], "m": "#916532", "j": 0.242}, {"p": "Face Tape Foundation", "b": "Tarte", "y": 2019, "n": 40, "v": 0.02799, "h": ["#F6DED2", "#F2CBB8", "#F1D2B5", "#F3C5B0", "#F3C7B0", "#EDCDB6", "#F2CEB0", "#F0CBAA", "#EDC0AC", "#EAC5AC", "#ECC0AA", "#ECBEA5", "#EDB8A2", "#EABFA2", "#E4B7A5", "#E4AA91", "#E3AC8D", "#DEA889", "#DDAF8A", "#D9A987", "#DEAA7B", "#D99F7D", "#D99D7A", "#D8A17A", "#D49A75", "#D1926E", "#CB8C69", "#CB8E66", "#B68057", "#B46D4B", "#B07047", "#AF7046", "#AE7145", "#986146", "#9B6140", "#996240", "#965B3F", "#7F4932", "#794023", "#603B31"], "m": "#DEAA7B", "j": -0.027}, {"p": "Fast Base Stick Foundation", "b": "Makeup Revolution", "y": 2020, "n": 9, "v": 0.03371, "h": ["#E0C79F", "#DFBE9E", "#D8BDA1", "#DBBE9A", "#D7B187", "#D8AD85", "#D3AE80", "#A06839", "#4C2E23"], "m": "#D7B187", "j": -0.179}, {"p": "Fit Me Dewy + Smooth Foundation", "b": "Maybelline", "y": 2021, "n": 18, "v": 0.05077, "h": ["#FDFCFC", "#FDFCFB", "#FDFBFA", "#FCFBFB", "#FDFBF9", "#FCFBFA", "#FBFBFB", "#FDFAF8", "#EFC8A1", "#EBBF96", "#E9AD78", "#D2AD81", "#CC9D69", "#D39158", "#C59462", "#B07E51", "#AB6633", "#583D27"], "m": "#EBBF96", "j": -0.116}, {"p": "Fit Me Matte + Poreless Liquid Foundation", "b": "Maybelline", "y": 2018, "n": 37, "v": 0.02994, "h": ["#FEF3EA", "#FEEDE2", "#FEEDDB", "#F8D3B8", "#F2C8B0", "#EDCAB4", "#EFCEAF", "#EBBFA7", "#F7C49A", "#EAC5A0", "#EBC099", "#EAB392", "#E5B396", "#E8AE8A", "#E1A58D", "#DBAE90", "#E1AC87", "#E0B087", "#DDA482", "#DE9F75", "#D89878", "#C29679", "#CC8C65", "#C99263", "#CA8B5F", "#C68462", "#CC8555", "#C88350", "#A9725A", "#AE6742", "#AA663D", "#995840", "#9E6033", "#90653E", "#925730", "#76503C", "#5B3D33"], "m": "#DDA482", "j": 0.048}, {"p": "Flawless Creator Liquid Foundation Drops", "b": "Dermablend", "y": 2020, "n": 17, "v": 0.02218, "h": ["#DDC1AC", "#DDB59E", "#D6B49A", "#CDA88F", "#CEA48B", "#D0A389", "#CBA388", "#C69D8A", "#C49C89", "#C7A183", "#C99C7B", "#C0977F", "#A77E67", "#A27B65", "#8E6A55", "#714B31", "#4B3327"], "m": "#C49C89", "j": -0.194}, {"p": "Flawless Finish Foundation", "b": "e.l.f. Cosmetics", "y": 2017, "n": 26, "v": 0.03839, "h": ["#EFE0D6", "#ECCEB4", "#E8CEB4", "#E5CBB2", "#E9CDA6", "#DFC4A7", "#EBBD87", "#DCB993", "#D2B097", "#DFAB78", "#DDA978", "#DAA579", "#C7A389", "#DDA16B", "#B6937D", "#C5893E", "#B4763F", "#8A6051", "#9F672E", "#855444", "#7F4E3A", "#844632", "#8B582A", "#744431", "#5F3930", "#432D29"], "m": "#DDA16B", "j": 0.214}, {"p": "Flawless Fusion Ultra-Longwear Foundation", "b": "Laura Mercier", "y": 2021, "n": 30, "v": 0.03217, "h": ["#FDFCFB", "#FCFBFB", "#FCFCFB", "#FDCDA6", "#F3CBA6", "#F1C8A7", "#F8CC9F", "#F3C9A2", "#EAC7A8", "#F2C79D", "#EFC79D", "#E8BE99", "#EBBC91", "#DDBD99", "#E8B88D", "#DCB593", "#E5B487", "#DEB48A", "#DEAC7E", "#D3A77F", "#CEA774", "#DA9E66", "#AD7348", "#B3763B", "#AE713E", "#AD7135", "#A86738", "#8E6139", "#865439", "#8C5032"], "m": "#DCB593", "j": 0.155}, {"p": "Flawless Lumière Radiance-Perfecting Foundation", "b": "Laura Mercier", "y": 2020, "n": 29, "v": 0.01338, "h": ["#E9C197", "#ECC193", "#EBC294", "#EAB48D", "#E9B684", "#E4B684", "#E0B288", "#E0B686", "#E2B180", "#DCB286", "#DCA778", "#D6A679", "#E0A269", "#DC9E6B", "#DD9F65", "#D99B67", "#D99C63", "#CA9B6B", "#D5955D", "#D3935B", "#D79654", "#C88C5B", "#C38851", "#C3834D", "#B2713C", "#B16A3B", "#995C2F", "#7E4E38", "#784A37"], "m": "#DD9F65", "j": 0.132}, {"p": "Flex Foundation Stick", "b": "MILK MAKEUP", "y": 2021, "n": 28, "v": 0.01973, "h": ["#FBD7C3", "#FDCBB5", "#FBD5B7", "#FBCEB2", "#F5CBB3", "#F5C4B0", "#F3CCAF", "#E4B296", "#E5B391", "#E5B18E", "#DEAE86", "#D8A385", "#DCA375", "#D59C79", "#D29E7C", "#D49B79", "#D89474", "#D69B76", "#CF9678", "#C89776", "#CA9966", "#C38C6A", "#9C6C5E", "#92685B", "#91685A", "#926256", "#846355", "#7B5C53"], "m": "#D29E7C", "j": -0.041}, {"p": "Fluide De Beauté Fini Naturel - Natural Finish Fluid Foundation", "b": "Gucci", "y": 2021, "n": 31, "v": 0.02408, "h": ["#F4CDB4", "#EDC8AA", "#EEC4A5", "#EAC0A2", "#E7BF9D", "#E5B494", "#ECB48C", "#E7B38E", "#DFB090", "#DBAD8D", "#D9A77C", "#D99E78", "#CA997B", "#D1956D", "#CC9169", "#CA9363", "#C38F66", "#C18D5F", "#BF7E59", "#BF8456", "#B1764B", "#A9694C", "#AA6C4B", "#AF6946", "#996948", "#955A3F", "#8F553A", "#926034", "#774432", "#71412F", "#6A402F"], "m": "#CA9363", "j": 0.076}, {"p": "Fluidity Full-Coverage Foundation", "b": "Morphe", "y": 2019, "n": 56, "v": 0.04214, "h": ["#FAECDB", "#F6E4D8", "#ECCDB9", "#F2DAAE", "#E8C6AD", "#E5C8A8", "#F0D39B", "#E9C6A0", "#E4C09E", "#E2B593", "#DFB894", "#E8B487", "#DDB691", "#CCB089", "#D0A271", "#C89770", "#CE9966", "#CD9462", "#CB975E", "#C48B64", "#C28D66", "#B8926B", "#BE9464", "#BF8063", "#B9845C", "#AD8257", "#B37347", "#AC784C", "#9A704D", "#9D6945", "#9C5F3B", "#975E3D", "#986B3C", "#8A5F46", "#935E32", "#8A5435", "#824E38", "#825635", "#7A4E32", "#794A31", "#774531", "#76492E", "#6B482E", "#6A3D2C", "#6E3C27", "#66402A", "#593A2D", "#5C382A", "#5A342C", "#573828", "#553427", "#50332B", "#483427", "#432D27", "#3E2927", "#3B2D28"], "m": "#9A704D", "j": 0.05}, {"p": "Foundation Balm", "b": "KEVYN AUCOIN", "y": 2019, "n": 17, "v": 0.01278, "h": ["#F7D1B3", "#F6D2B0", "#F1CAA6", "#EFCCA2", "#ECC299", "#E9B88B", "#E7B58B", "#DFAB84", "#DDAD84", "#D9A77B", "#D2A37E", "#CF9A73", "#C99471", "#C68F68", "#B78153", "#A67757", "#967055"], "m": "#DDAD84", "j": 0.09}, {"p": "Foundation X+", "b": "Natasha Denona", "y": 2020, "n": 35, "v": 0.01457, "h": ["#F9E9DB", "#F4E9DA", "#FFE1CC", "#F6D8CA", "#EBDFD0", "#ECDBCF", "#F6D9C3", "#EAD1B2", "#E9C8B2", "#EFCEAA", "#E8CAAF", "#E3C5B3", "#E3C9AF", "#E4CBAD", "#E3C8AD", "#E4C2AC", "#DCC1B3", "#DDC2B0", "#E4C7A9", "#E0B196", "#E1B390", "#D0B09C", "#DEAB83", "#E6B47A", "#DAA67F", "#D0A786", "#D0A580", "#CCA681", "#C69981", "#CA9B78", "#AD836C", "#B38866", "#A97F6F", "#B37947", "#82665E"], "m": "#DDC2B0", "j": -0.249}, {"p": "Full Spectrum Matte Ambition All Day Foundation", "b": "CoverGirl", "y": 2019, "n": 10, "v": 0.00498, "h": ["#B27D5B", "#AB7B4D", "#A6724C", "#926A55", "#975749", "#976748", "#8F6448", "#8F6344", "#8D6142", "#523B33"], "m": "#976748", "j": -0.051}, {"p": "Futurist Hydra Rescue Moisturizing Makeup SPF 45", "b": "Estée Lauder", "y": 2020, "n": 26, "v": 0.03254, "h": ["#EFDDD4", "#EEDFD4", "#E6C5B6", "#EBCAB1", "#E6C5A7", "#D8BEB0", "#ECC19A", "#D9B7AA", "#D7BEA8", "#CFAF9C", "#DCB089", "#CEB096", "#D0A189", "#D5A383", "#DD9C68", "#C5A27E", "#BF9E79", "#C6845E", "#B38763", "#B06D4E", "#A45940", "#92543B", "#7E4738", "#784238", "#603730", "#653B2B"], "m": "#D5A383", "j": -0.275}, {"p": "Goodness Glows Liquid Foundation", "b": "Burt's Bees", "y": 2021, "n": 18, "v": 0.02088, "h": ["#E3C4A7", "#DFC2A4", "#E6C194", "#D5B287", "#CFA881", "#C39976", "#BD987C", "#BD9A75", "#B08D61", "#AF8D61", "#B08859", "#AC7F58", "#A17655", "#996D4F", "#956941", "#7F593A", "#724F32", "#664B31"], "m": "#AF8D61", "j": -0.004}, {"p": "HD Liquid Coverage Foundation", "b": "Catrice", "y": 2017, "n": 26, "v": 0.03154, "h": ["#FBFBFB", "#EDDFD0", "#EACCB2", "#EACBAC", "#E0C0AB", "#E6C39D", "#DAB692", "#DFB88C", "#D4B28B", "#D7A67E", "#C9A478", "#C19E77", "#CB9D6C", "#C7986D", "#C1956B", "#B78D62", "#B88F61", "#B68B61", "#B18258", "#A67950", "#A47349", "#A36D40", "#996846", "#784B31", "#73492F", "#493329"], "m": "#C7986D", "j": -0.102}, {"p": "Halo Fresh Setting & Perfecting Powder", "b": "Smashbox", "y": 2020, "n": 9, "v": 0.02111, "h": ["#FCD8AF", "#FCD0A3", "#FACA91", "#EDB685", "#F4B77A", "#D39664", "#BF8457", "#B37446", "#AB6636"], "m": "#F4B77A", "j": -0.213}, {"p": "Hello Happy Air Stick Foundation SPF 20", "b": "Benefit Cosmetics", "y": 2021, "n": 9, "v": 0.01154, "h": ["#F0D2B5", "#F1CB9E", "#E8C3A0", "#EAB88B", "#DEAF7F", "#DDAF76", "#D9A76E", "#CA986D", "#AC6C44"], "m": "#DEAF7F", "j": -0.238}, {"p": "Hello Happy Flawless Brightening Foundation SPF 15", "b": "Benefit Cosmetics", "y": 2020, "n": 12, "v": 0.03891, "h": ["#F7D3B3", "#EACFB7", "#E9C7A4", "#DCB590", "#D0B099", "#D5A575", "#C88C3F", "#AB6939", "#83503F", "#8D5D35", "#914D26", "#6E452B"], "m": "#C88C3F", "j": 0.053}, {"p": "Hello Happy Soft Blur Foundation", "b": "Benefit Cosmetics", "y": 2018, "n": 1, "v": null, "h": ["#C9866E"], "m": "#C9866E", "j": -0.198}, {"p": "Hello Happy Velvet Powder Foundation", "b": "Benefit Cosmetics", "y": 2020, "n": 12, "v": 0.02529, "h": ["#EDD2B5", "#E3CFB7", "#DFC7A5", "#DAB48A", "#C7AE98", "#D0A270", "#C39E68", "#B48E69", "#B78145", "#946542", "#926738", "#7F5739"], "m": "#C39E68", "j": 0.255}, {"p": "High Fidelity Foundation", "b": "Exa", "y": 2020, "n": 37, "v": 0.0239, "h": ["#EFC39F", "#E8BE9D", "#DFC1A4", "#ECC291", "#DDB99D", "#E2B995", "#DFB295", "#E2B391", "#D9AA96", "#D9AD90", "#DBAF8E", "#DCB58C", "#D7B38F", "#CEA98D", "#D59F85", "#D5A985", "#D0A57F", "#D5A277", "#D09276", "#CCA078", "#CE9973", "#CB9971", "#C19678", "#C78C64", "#B37B51", "#B07249", "#B07541", "#966C54", "#A0662B", "#985B31", "#915F30", "#7B5742", "#7B5241", "#8D562C", "#6A4F42", "#684A40", "#5B3930"], "m": "#D09276", "j": 0.049}, {"p": "Hydromaniac Glowy Tinted Hydrator Foundation", "b": "Urban Decay Cosmetics", "y": 2021, "n": 12, "v": 0.03233, "h": ["#ECCCB7", "#DDB894", "#DBAE8D", "#DCA27A", "#CC9B66", "#C5936C", "#CB9262", "#BF814F", "#A4643A", "#804D28", "#6C4530", "#5C3628"], "m": "#CB9262", "j": -0.092}, {"p": "I AM AN ORIGINAL GET STARTED® KIT Original Loose Mineral Foundation Customizable Set", "b": "bareMinerals", "y": 2021, "n": 25, "v": 0.01664, "h": ["#F9CEA3", "#ECCEAD", "#F6CEA1", "#D7BAA2", "#D6B295", "#D1A593", "#CDA989", "#D1A082", "#CCA184", "#CAAD85", "#D0A17D", "#CCA67A", "#D69266", "#CD956A", "#A57C5F", "#A38059", "#A76D4F", "#A57F51", "#A66D4D", "#9F794F", "#9F5F44", "#A3623E", "#986448", "#905D4A", "#916048"], "m": "#D69266", "j": 0.055}, {"p": "I Am Magic Foundation", "b": "Juvia's Place", "y": 2019, "n": 40, "v": 0.03649, "h": ["#F5DCBA", "#F2C5A8", "#EFCFA9", "#ECC4A8", "#F3C7A0", "#E3C5AC", "#E9C29A", "#F3C48F", "#E3C09B", "#DDB088", "#DCB189", "#E2B075", "#D4A682", "#CB9F7C", "#DBA26B", "#D99C66", "#DD9B5F", "#DC9D5A", "#D68751", "#BF7E4C", "#B8753E", "#B46636", "#B26634", "#B06B34", "#A36335", "#A35D31", "#9D5637", "#9E542D", "#9E5426", "#90502D", "#90452A", "#8E4726", "#8B4329", "#8D4525", "#7A4129", "#723A28", "#613327", "#54332B", "#4C2C26", "#382725"], "m": "#B8753E", "j": -0.286}, {"p": "Illusion® Hyaluronic Skin Tint", "b": "HOURGLASS", "y": 2018, "n": 11, "v": 0.00435, "h": ["#EFD6C5", "#E9D9C8", "#E5CDB5", "#EBCDAF", "#E7C8A8", "#E7C5A7", "#E8CCA3", "#DBB692", "#DDAE89", "#D8B089", "#C7A085"], "m": "#E7C5A7", "j": 0.275}, {"p": "Immaculate Liquid Powder Foundation", "b": "HOURGLASS", "y": 2020, "n": 20, "v": 0.01577, "h": ["#ECBEAF", "#EFB9A7", "#F1C199", "#E2B7A5", "#E1B79F", "#D5B9A6", "#F0B880", "#E7B786", "#DBB48D", "#D7A283", "#D8A276", "#DFA46A", "#C19D82", "#CEA074", "#C68B67", "#C59365", "#AB7F64", "#AE7D55", "#966D57", "#784719"], "m": "#D8A276", "j": -0.011}, {"p": "Infallible 24HR Fresh Wear Foundation In A Powder", "b": "L'Oréal", "y": 2021, "n": 12, "v": 0.01158, "h": ["#EDCEAB", "#E5CAB0", "#EBC99E", "#EEC89B", "#E9C69F", "#DBA97F", "#D7A67E", "#D8A272", "#CF9C74", "#D59A67", "#CC8A5A", "#9E5F42"], "m": "#D7A67E", "j": 0.17}, {"p": "Infallible Fresh Wear 24HR Foundation", "b": "L'Oréal", "y": 2021, "n": 39, "v": 0.02954, "h": ["#FDF2E2", "#FDEFE0", "#FBEBDA", "#FDE6D3", "#F9E6D4", "#F8D6B7", "#F2D4B4", "#ECC9AC", "#E6C7A6", "#E8C29F", "#E7BE9F", "#E6C198", "#E3B894", "#E3B68D", "#EBB382", "#DFB38E", "#DFB48A", "#E2AF81", "#DCAC84", "#D5A67E", "#D6A878", "#DBA472", "#DDA66A", "#D9A46E", "#D79F6A", "#D2986B", "#D6975D", "#D69A5C", "#C99166", "#CE9560", "#C6895B", "#C1804D", "#AF7041", "#A66439", "#9C562F", "#975534", "#7C4E34", "#6C473A", "#513D37"], "m": "#D5A67E", "j": -0.25}, {"p": "Infallible Pro-Glow Foundation", "b": "L'Oréal", "y": 2016, "n": 10, "v": 0.02292, "h": ["#FCDAD4", "#F2C99D", "#EDB795", "#E3A785", "#DAA385", "#E1A87D", "#D39C75", "#D5924A", "#CC8445", "#A74B10"], "m": "#E1A87D", "j": -0.008}, {"p": "Infallible Pro-Matte Liquid Longwear Foundation", "b": "L'Oréal", "y": 2019, "n": 22, "v": 0.04203, "h": ["#FEFDFC", "#FCDFD4", "#FBE3D4", "#F4C9A9", "#F7C2A3", "#E8A58B", "#D8B195", "#EBA67D", "#F2B072", "#EBAF77", "#CAA17C", "#DA9C63", "#D3A166", "#DB965C", "#D5995E", "#C2743C", "#BA7731", "#8E6149", "#B0651E", "#6F4A31", "#884115", "#552F22"], "m": "#DA9C63", "j": -0.006}, {"p": "InstaBake Aqua Glass Foundation", "b": "Beauty Bakerie", "y": 2020, "n": 27, "v": 0.04558, "h": ["#F8EAE1", "#F6E6D9", "#F2DCD0", "#F8D8B9", "#EECDB9", "#EBC8B3", "#EECAB0", "#E6C3A7", "#E0BA9D", "#E0B897", "#DCB799", "#D7B18B", "#D1AA83", "#D0A072", "#CD946E", "#CC8E63", "#C18D66", "#BA845E", "#B77C5C", "#B97A4E", "#966038", "#88572F", "#84542F", "#744A2F", "#70492E", "#52382D", "#47312A"], "m": "#D0A072", "j": 0.263}, {"p": "Instant Radiance Sun Defense Sunscreen Broad Spectrum SPF 40", "b": "Dr. Dennis Gross Skincare", "y": 2024, "n": 2, "v": 0.00915, "h": ["#F6CAAF", "#D9A887"], "m": "#D9A887", "j": 0.043}, {"p": "L'Essentiel Natural Longwear Foundation SPF 20", "b": "Guerlain", "y": 2021, "n": 29, "v": 0.00922, "h": ["#EFD3B3", "#EED2B1", "#E6C8B2", "#EAC6A9", "#EBC2A6", "#E5C8AC", "#E5C4A9", "#EBC2A2", "#E9C6A2", "#E8C39E", "#E2C1A2", "#E4C3A0", "#E3B799", "#DAB39C", "#DAB496", "#D9B493", "#D8B092", "#DAB690", "#D7A87A", "#CDA27E", "#D3996C", "#C69B77", "#C99370", "#CD976A", "#C19272", "#C2936F", "#A87961", "#AA785A", "#AA7350"], "m": "#DAB496", "j": -0.016}, {"p": "Leg and Body Makeup", "b": "Dermablend", "y": 2021, "n": 11, "v": 0.038, "h": ["#FEEBD3", "#EEC6AD", "#E9B69D", "#D29F82", "#CC9079", "#C88E6E", "#B98263", "#B5744A", "#A96A37", "#965B18", "#764118"], "m": "#C88E6E", "j": -0.14}, {"p": "Light Illusion Liquid Foundation", "b": "FLOWER Beauty", "y": 2021, "n": 10, "v": 0.01368, "h": ["#F9DABA", "#F1CDAB", "#EFC595", "#E6BA97", "#EABF93", "#ECB986", "#DCA86F", "#CBA069", "#CE8C51", "#BA7D3A"], "m": "#ECB986", "j": -0.101}, {"p": "Light Wonder Foundation", "b": "Charlotte Tilbury", "y": 2022, "n": 12, "v": 0.00603, "h": ["#EBD8CA", "#EAD0B7", "#E0C5B2", "#DFC0AC", "#E0C1A9", "#E1BFA0", "#D9B198", "#CFAF95", "#D5AB89", "#D0A78C", "#D5A483", "#B4856D"], "m": "#D9B198", "j": 0.012}, {"p": "Like a Light Skin Tint", "b": "florence by mills", "y": 2021, "n": 13, "v": 0.01471, "h": ["#F8CBAE", "#F4B68A", "#DAA47F", "#D3A282", "#D6A17F", "#D2A07D", "#D19A79", "#CA9B7F", "#C18766", "#C2865D", "#B67A56", "#AE7153", "#664D47"], "m": "#D19A79", "j": -0.037}, {"p": "Lingerie De Peau Natural Perfection Foundation SPF 20", "b": "Guerlain", "y": 2018, "n": 12, "v": 0.00513, "h": ["#E0C1AC", "#D4B3A3", "#D4B39B", "#D0A592", "#CAAA8E", "#CFA084", "#CA9E82", "#CE9F7C", "#C69D77", "#C29977", "#C39476", "#A1775D"], "m": "#CA9E82", "j": -0.287}, {"p": "Liquid Minerals A Foundation", "b": "jane iredale", "y": 2021, "n": 13, "v": 0.00403, "h": ["#F2D5B9", "#EDD1BA", "#EACFB9", "#EACBB7", "#ECCCB3", "#E9C7AE", "#EBC0A0", "#EBC89E", "#E8B99F", "#EDC08F", "#E9B58C", "#DFAB79", "#CE9E70"], "m": "#EBC0A0", "j": 0.196}, {"p": "Liquid Touch Weightless Foundation", "b": "Rare Beauty by Selena Gomez", "y": 2020, "n": 38, "v": 0.02826, "h": ["#F7DBC9", "#F4DEC4", "#F4D6C2", "#EFC9B6", "#F3C3A8", "#EFC3A7", "#EAC2A5", "#EFC39C", "#E6C5A4", "#DDB093", "#E2B489", "#DEB38B", "#E1B484", "#E0B382", "#E5B17D", "#DDA982", "#DFA37D", "#D3A47D", "#D19A7B", "#CF957C", "#D99E6F", "#CFA178", "#D1A172", "#D49E6F", "#B98662", "#B07A5C", "#AF7453", "#A77053", "#A4644A", "#995E46", "#956449", "#946949", "#946147", "#996340", "#744641", "#77453A", "#5F4439", "#623E35"], "m": "#CF957C", "j": 0.238}, {"p": "Lock-It Foundation", "b": "KVD Vegan Beauty", "y": 2020, "n": 38, "v": 0.0356, "h": ["#F9D3B9", "#FBCCB2", "#F8CEA3", "#F9C496", "#E5B49F", "#F2BA91", "#E4B59F", "#F1BF91", "#E1AD85", "#E5A57C", "#E5A37B", "#DBA37E", "#D7A777", "#CFA575", "#D0936A", "#D79662", "#D28B64", "#D19264", "#D29761", "#D2935F", "#C98960", "#C7855F", "#CE8E57", "#CB8758", "#C38558", "#C97F50", "#A76038", "#93573A", "#9C552F", "#8E5433", "#724026", "#6D3D26", "#6B3D25", "#5A392B", "#563629", "#513029", "#462D26", "#412A28"], "m": "#D2935F", "j": -0.216}, {"p": "Lock-It Powder Foundation", "b": "KVD Vegan Beauty", "y": 2020, "n": 23, "v": 0.01879, "h": ["#DAC8C0", "#DAC5BA", "#D9C2BB", "#DEAE95", "#DFAC89", "#D29874", "#D19A71", "#CC8F65", "#D08D5E", "#D08C5C", "#CA8C5C", "#C68458", "#C48855", "#A4674C", "#A16246", "#A26843", "#9D5F48", "#A16543", "#A36140", "#9F6240", "#9C5936", "#844D38", "#804F3A"], "m": "#C68458", "j": 0.032}, {"p": "Lock-It Powder Foundation Refills", "b": "KVD Vegan Beauty", "y": 2020, "n": 23, "v": 0.01906, "h": ["#EDC7B2", "#DAC5BF", "#DAC4B9", "#E0AF97", "#E1AC8A", "#D7A793", "#DAA484", "#DAA47C", "#D29A72", "#D19A71", "#CD9065", "#D18D60", "#D08C60", "#C98D5F", "#C78459", "#C48858", "#A56A46", "#A46B44", "#9A5E47", "#9C6141", "#9D5936", "#804E3C", "#834B37"], "m": "#D18D60", "j": -0.235}, {"p": "Luminous Foundation", "b": "Anastasia Beverly Hills", "y": 2021, "n": 47, "v": 0.04578, "h": ["#F1E7DB", "#F0E7DB", "#EFD0AE", "#EFCDA8", "#EDCAA1", "#DEC5A7", "#D5C1AA", "#D5B596", "#DCB087", "#D5AC87", "#D5B187", "#D4AB80", "#D4AF7D", "#D1AA79", "#D2AA72", "#CB9F6D", "#B99371", "#B88C6A", "#BA915E", "#B4845F", "#B2815C", "#AF7E57", "#A17153", "#A06F4A", "#986F50", "#A16E46", "#9B6B43", "#936038", "#8E5A31", "#8B562E", "#86562B", "#7F5430", "#7A4F2B", "#724C28", "#6D4120", "#683F21", "#673C1F", "#613920", "#5E331F", "#552E21", "#533020", "#4E2F22", "#4A2D23", "#4F2E1E", "#452A21", "#422922", "#3E2822"], "m": "#A06F4A", "j": 0.103}, {"p": "Luminous Silk Compact Powder Foundation", "b": "Armani Beauty", "y": 2020, "n": 8, "v": 0.00341, "h": ["#E7C8B1", "#E4C4A9", "#D9B19F", "#DAB59D", "#D8AA90", "#D3AA95", "#D3A990", "#C38D73"], "m": "#D8AA90", "j": -0.131}, {"p": "Luminous Silk Perfect Glow Flawless Oil-Free Foundation", "b": "Armani Beauty", "y": 2017, "n": 42, "v": 0.01196, "h": ["#E5C2A8", "#E6C0A6", "#E2C1A6", "#E4C19E", "#E3C09C", "#DFC19F", "#DCB79B", "#DCB098", "#E2B68F", "#DBB394", "#DBB493", "#DCB291", "#DCB391", "#D2B39A", "#D7B08E", "#E2B381", "#D3AA8E", "#D9A67D", "#D5AD81", "#CD9E83", "#D3A07D", "#CEA180", "#D1A57B", "#D5A576", "#C9A07F", "#CD9E76", "#C89D7A", "#C3A079", "#C69971", "#C89B6D", "#C19370", "#C99365", "#C89665", "#AC7C4F", "#AE7148", "#AC7149", "#A87041", "#A16C43", "#9C6B43", "#956247", "#9A6642", "#714232"], "m": "#CEA180", "j": 0.096}, {"p": "Maestro Fusion Makeup SPF 15 Liquid Foundation", "b": "Armani Beauty", "y": 2019, "n": 1, "v": null, "h": ["#D3A170"], "m": "#D3A170", "j": 0.136}, {"p": "Magic Foundation", "b": "Charlotte Tilbury", "y": 2020, "n": 18, "v": 0.0081, "h": ["#E1C6B0", "#DEC2B1", "#D9AE9C", "#D7AF9C", "#D6B19C", "#D6B19A", "#D3B29B", "#D1B099", "#D4AE95", "#D2AF96", "#CFA68E", "#CCA28B", "#C49B84", "#D39A73", "#B17966", "#B08066", "#A57566", "#A16B51"], "m": "#D2AF96", "j": 0.161}, {"p": "Make No Mistake Foundation & Concealer Stick", "b": "SEPHORA COLLECTION", "y": 2018, "n": 12, "v": 0.01443, "h": ["#E4C3B1", "#E8C6AD", "#E7C3A8", "#E0BBA0", "#E2B096", "#DFAF8E", "#CF9370", "#C69073", "#CA846C", "#AC6554", "#996B63", "#9D6559"], "m": "#CF9370", "j": -0.235}, {"p": "Maracuja Hydrating Tinted Moisturizer", "b": "Tarte", "y": 2020, "n": 25, "v": 0.01679, "h": ["#E7C2AD", "#EEB794", "#E7B597", "#E7B090", "#E8B08B", "#CCAC95", "#D7A282", "#C7AA92", "#D59F80", "#C7967A", "#C69778", "#B38B68", "#B6845F", "#B2815F", "#B0815D", "#AF7E5B", "#B07D58", "#A77C5F", "#AA7452", "#A77453", "#A27256", "#9A6F56", "#7D5A45", "#7C5740", "#66493B"], "m": "#B6845F", "j": 0.25}, {"p": "Matissime Velvet Radiant Mattifying Fluid Foundation SPF 20", "b": "Givenchy", "y": 2017, "n": 12, "v": 0.0132, "h": ["#F5D8B3", "#E8C1B6", "#E5C0B0", "#E0C3AD", "#EAC39C", "#D0AE99", "#CDAA8E", "#CAA386", "#CC9F76", "#C99C74", "#D18A4D", "#B26C31"], "m": "#CDAA8E", "j": -0.162}, {"p": "Matte Foundation Broad Spectrum SPF 15", "b": "bareMinerals", "y": 2017, "n": 26, "v": 0.0312, "h": ["#FDE3CF", "#FCCCAC", "#EFC6B0", "#FACE9F", "#EDC6A5", "#F1C5A0", "#F6C494", "#F2B792", "#E2AF9A", "#F1B885", "#ECAD7C", "#E9B179", "#E3A676", "#C5895F", "#C17F57", "#BA8058", "#B0765A", "#B17559", "#A86D46", "#A36744", "#975E3A", "#9C5E2A", "#9B5628", "#8E5431", "#835638", "#774D35"], "m": "#C5895F", "j": -0.278}, {"p": "Matte Loose Powder Mineral Foundation SPF 15 ", "b": "bareMinerals", "y": 2024, "n": 27, "v": 0.00967, "h": ["#D7BAA2", "#CEB29B", "#D1A593", "#D2AF90", "#CEA08F", "#D59C81", "#CDA989", "#D1A082", "#D09B83", "#CCA184", "#CAAD85", "#D0A17D", "#CCA67A", "#CD9C78", "#D19973", "#CEA56F", "#D69266", "#CEA56B", "#CD956A", "#A57C5F", "#A57F51", "#A76D4F", "#A66D4D", "#98644A", "#986448", "#905D4A", "#916048"], "m": "#CD9C78", "j": 0.033}, {"p": "Matte Perfection Full Coverage Foundation", "b": "SEPHORA COLLECTION", "y": 2020, "n": 20, "v": 0.01226, "h": ["#F3DACE", "#F3C9AA", "#ECC4B1", "#EFC6AB", "#EBC5AE", "#E6C0B0", "#EBC6AA", "#E5C3AF", "#E9C1AA", "#E1AF96", "#DBA685", "#DBA280", "#D4AA86", "#D1A288", "#D1A687", "#D29E84", "#BB826F", "#AA7460", "#98736C", "#99736A"], "m": "#DBA685", "j": -0.077}, {"p": "Matte Perfection Powder Foundation", "b": "SEPHORA COLLECTION", "y": 2021, "n": 34, "v": 0.00793, "h": ["#E3C6B8", "#D7B5A3", "#D3B4A4", "#D6B4A0", "#D3B4A2", "#D5B0A0", "#D3B09F", "#D5AE9C", "#CEB4A3", "#D3B29B", "#CEB09E", "#CFA792", "#CCA794", "#CEA98F", "#CCA690", "#CAA78D", "#C9A389", "#C7A38A", "#C59D83", "#C6987F", "#C3977F", "#B48F7C", "#B48C75", "#B58771", "#B48770", "#B3836D", "#B58168", "#B1826A", "#AF846B", "#AD7D66", "#9E7461", "#967262", "#96705E", "#8E6F62"], "m": "#C7A38A", "j": 0.198}, {"p": "Matte Perfection Tinted Moisturizer", "b": "SEPHORA COLLECTION", "y": 2019, "n": 16, "v": 0.01889, "h": ["#EFDED5", "#F5D6C7", "#EDC8B5", "#EEC7B0", "#EAC7A8", "#DBAF99", "#D5AE97", "#CFA38C", "#D09B81", "#C69480", "#C58E77", "#B48366", "#B37864", "#AB7165", "#916860", "#886262"], "m": "#D09B81", "j": 0.185}, {"p": "Matte Velvet Skin Blurring Powder Foundation", "b": "MAKE UP FOR EVER", "y": 2020, "n": 29, "v": 0.01113, "h": ["#FFE2D8", "#FFDDCE", "#FFDBCD", "#FFD7C5", "#FFDDC4", "#FFD4C2", "#FFD4C0", "#FFCDB8", "#FFD3B7", "#FFCEB3", "#FCC8AE", "#F9C3AB", "#F7C3A8", "#F8C1A5", "#F8C0A0", "#EEB29A", "#EBB69D", "#EAB693", "#E5AB91", "#E0A989", "#E4A682", "#E3A480", "#E1AA7F", "#DDA380", "#CB907B", "#CF9577", "#C38B71", "#C88469", "#AD816C"], "m": "#F8C0A0", "j": -0.11}, {"p": "Matte Velvet Skin Full Coverage Foundation", "b": "MAKE UP FOR EVER", "y": 2020, "n": 38, "v": 0.02616, "h": ["#F7E6D2", "#F2E1D0", "#EDD9C5", "#E7D2B4", "#E6CAAE", "#E7CDAB", "#E5C9AB", "#E5C6A4", "#E4CCA5", "#DEC6A9", "#DBC2A9", "#E4C9A0", "#DCC6A5", "#DDC4A0", "#E0C297", "#D4B393", "#D5B48B", "#D4B18A", "#CBAA8A", "#CCB189", "#CBAD86", "#C9AC85", "#CFAA7D", "#C5A67C", "#C9A371", "#BFA177", "#A5835E", "#A0805D", "#9B7A5D", "#9E7753", "#A37D49", "#977052", "#997447", "#8D633E", "#7D5844", "#7B5F44", "#715241", "#674C3C"], "m": "#CCB189", "j": 0.272}, {"p": "Mattifying Powder Foundation", "b": "Burt's Bees", "y": 2019, "n": 5, "v": 0.0035, "h": ["#DCBE93", "#D7BA8D", "#DAB988", "#CCAE80", "#B9946A"], "m": "#DAB988", "j": -0.125}, {"p": "Meet Your Hue Foundation", "b": "Dose Of Colors", "y": 2019, "n": 42, "v": 0.05908, "h": ["#FCECE3", "#FEEADD", "#FCE7D6", "#FAE2D2", "#FCD9BA", "#F5D1B6", "#F5D0B3", "#F2CDAD", "#F0D0AA", "#F0CCA6", "#F2C99D", "#EAC59C", "#F0C596", "#F0BE94", "#E8BE8C", "#E4B07A", "#E1AF7B", "#E6A870", "#DFA575", "#DC956D", "#DCA96D", "#CD905F", "#CB8D56", "#CA8855", "#BA7B4D", "#B6733F", "#AE6C34", "#A26136", "#935933", "#8B512E", "#7E4A32", "#794427", "#714226", "#6B3F2A", "#603D2A", "#5F3926", "#5D3927", "#503628", "#4D3329", "#4A3029", "#442E24", "#3D2A24"], "m": "#CD905F", "j": 0.009}, {"p": "Micro Silque Foundation", "b": "Elcie Cosmetics", "y": 2020, "n": 11, "v": 0.01325, "h": ["#D2B391", "#BF9878", "#A57A57", "#A26D47", "#9E6E49", "#9C6D45", "#946848", "#875A3F", "#7E5840", "#815233", "#644331"], "m": "#9C6D45", "j": -0.146}, {"p": "MicroSmooth Baked Powder Foundation", "b": "SEPHORA COLLECTION", "y": 2020, "n": 7, "v": 0.0075, "h": ["#ECD6C7", "#D9B69F", "#D9AC84", "#D5AA87", "#CFA076", "#CB9977", "#C38F6A"], "m": "#D5AA87", "j": 0.262}, {"p": "Mineral Powder Foundation", "b": "ULTA", "y": 2020, "n": 11, "v": 0.0068, "h": ["#F8E7D7", "#FDEBD1", "#F6CFA7", "#EFCCA6", "#E6C3A7", "#E4C0A0", "#E8B096", "#EAB994", "#DDAA90", "#E7A176", "#D49572"], "m": "#E4C0A0", "j": -0.201}, {"p": "Mini Hello Happy Flawless Brightening Foundation SPF 15", "b": "Benefit Cosmetics", "y": 2021, "n": 2, "v": 0.12598, "h": ["#FAD4C4", "#8B5033"], "m": "#8B5033", "j": -0.273}, {"p": "Moisture Surge CC Cream Hydrating Colour Corrector Broad Spectrum SPF 30", "b": "Clinique", "y": 2024, "n": 3, "v": 0.00744, "h": ["#E3C5B2", "#D4AD96", "#C49279"], "m": "#D4AD96", "j": -0.039}, {"p": "Moisturizing Foundation Stick", "b": "ULTA", "y": 2020, "n": 20, "v": 0.02283, "h": ["#FAE7DE", "#F1E3D6", "#F4D0B0", "#EACEB5", "#EEC4AB", "#E1BAA5", "#E3B999", "#D8B08D", "#D8A785", "#DCA47E", "#DAAD7E", "#D4A57A", "#CD9D77", "#C29477", "#C29173", "#C99166", "#B16F4E", "#9B614A", "#9F5535", "#8D4934"], "m": "#DAAD7E", "j": 0.295}, {"p": "Morphe 2 Hint Hint Skin Tint", "b": "Morphe", "y": 2020, "n": 20, "v": 0.03859, "h": ["#FAE8DE", "#F7E7DD", "#FBE9D8", "#FAE4D7", "#F8CDAF", "#F3CFB3", "#EEBD94", "#E7AC89", "#EFB07F", "#EEAE7A", "#DDA37A", "#DCA377", "#DB9D70", "#D5936D", "#A76442", "#A45A3B", "#9F593D", "#915946", "#8B5038", "#6D4237"], "m": "#DDA37A", "j": 0.235}, {"p": "NF Sheer Line Of Defense Foundation SPF 30", "b": "Physicians Formula", "y": 2021, "n": 4, "v": 0.00134, "h": ["#D5A486", "#D1A888", "#D39F80", "#C88D6B"], "m": "#D39F80", "j": 0.149}, {"p": "Narcissist Foundation Stick", "b": "W3LL PEOPLE", "y": 2020, "n": 8, "v": 0.00912, "h": ["#F0D1B5", "#EABF9B", "#DFAE8E", "#E1AC84", "#D29876", "#CE8E64", "#CB9267", "#B6815C"], "m": "#D29876", "j": 0.234}, {"p": "Natural Finish Foundation", "b": "COVER FX", "y": 2017, "n": 39, "v": 0.02217, "h": ["#EFDFD7", "#F2CEAE", "#EDCCB2", "#EBC1B0", "#ECBFAC", "#DFC0AB", "#ECC298", "#DFB1A2", "#E4B48C", "#E3B488", "#D09E8F", "#CDA288", "#D7A077", "#C49A85", "#C59184", "#DA9F6C", "#D3986D", "#D39463", "#CC8E5E", "#AD8471", "#AD7A6D", "#AC816B", "#AD6D5B", "#A47761", "#AA6651", "#AC724C", "#9D6E55", "#A25C4C", "#AB703F", "#906A57", "#A96F38", "#8C6451", "#885A54", "#A66334", "#865E4D", "#885A46", "#835643", "#7D5743", "#72503F"], "m": "#AD8471", "j": 0.236}, {"p": "Natural Radiant Longwear Foundation", "b": "NARS", "y": 2018, "n": 33, "v": 0.023, "h": ["#FDD0B9", "#F6DCB8", "#F3CDA6", "#EDC3AA", "#FCCB9A", "#F0C5A2", "#F3C098", "#EAC29F", "#E9BF93", "#E7BA93", "#E5B794", "#EAB789", "#E6B98C", "#E2AF8C", "#DEB184", "#E2B47F", "#E4AE7C", "#DDAD7D", "#E6A971", "#D5A672", "#D59968", "#D2986B", "#D69D66", "#CB975E", "#C88254", "#C48A55", "#B8783A", "#B67535", "#A96B31", "#9F6538", "#956241", "#794E2F", "#764428"], "m": "#E4AE7C", "j": 0.011}, {"p": "Neo Nude Foundation", "b": "Armani Beauty", "y": 2021, "n": 22, "v": 0.0212, "h": ["#F0E8E1", "#F3CFB0", "#EFC6A6", "#ECC5A8", "#E9C3A4", "#EBC3A1", "#E3C2A8", "#EBC6A0", "#EFB084", "#DDAD8B", "#E3AF84", "#D6B38F", "#D9B185", "#DDA776", "#CCA077", "#D19B70", "#CD976C", "#C5946F", "#C8894E", "#AD7452", "#764E38", "#744432"], "m": "#D6B38F", "j": -0.11}, {"p": "No Makeup Foundation Serum Broad Spectrum SPF 20", "b": "Perricone MD", "y": 2021, "n": 7, "v": 0.00777, "h": ["#EEC0A9", "#DAAA86", "#D39871", "#C6987C", "#C39370", "#C49268", "#B47A54"], "m": "#C6987C", "j": 0.163}, {"p": "Nude Illusion Liquid Foundation", "b": "Wander Beauty", "y": 2021, "n": 11, "v": 0.01479, "h": ["#F2D5C5", "#F3D5C4", "#F3D3C3", "#F2CBB8", "#ECC6B1", "#EDC4AE", "#DBA489", "#DAA086", "#D1967D", "#AE7B71", "#A3746C"], "m": "#EDC4AE", "j": 0.097}, {"p": "Nudies Tinted Blur Stick", "b": "NUDESTIX", "y": 2018, "n": 8, "v": 0.00899, "h": ["#E6BEAD", "#E1B19C", "#E3AA91", "#E0A48E", "#D59979", "#C6947D", "#C4836E", "#9B6862"], "m": "#D59979", "j": -0.076}, {"p": "ORIGINAL Foundation Broad Spectrum SPF 15", "b": "bareMinerals", "y": 2016, "n": 28, "v": 0.02638, "h": ["#FDE3CF", "#FCCCAC", "#EFC6B0", "#FACE9F", "#EDC6A5", "#F1C5A0", "#F6C494", "#F2B792", "#E2AF9A", "#F1B884", "#ECAD7C", "#E0AB87", "#E9B179", "#E1A77F", "#E3A676", "#C98F70", "#C5895F", "#C17F57", "#BA8058", "#B0765A", "#B17559", "#A86D46", "#A36744", "#975E3A", "#9C5E2A", "#9B5628", "#8E5431", "#835638"], "m": "#E3A676", "j": -0.243}, {"p": "ORIGINAL Liquid Mineral Foundation Broad Spectrum SPF 20", "b": "bareMinerals", "y": 2021, "n": 28, "v": 0.02141, "h": ["#FCDAAD", "#FBCDAD", "#FAD4A4", "#FACAA2", "#FDCB9F", "#FCC6A0", "#FCC89C", "#F3B997", "#F5C290", "#F3C090", "#F3C38D", "#F5B780", "#ECB87E", "#E9B179", "#E0AE81", "#E0AE7D", "#DEA97A", "#DBA678", "#DCA773", "#D6986D", "#B77B4F", "#B67A50", "#AD6D41", "#A96D42", "#A96A3E", "#A36A40", "#9A613D", "#804F36"], "m": "#E0AE81", "j": 0.148}, {"p": "Olay Simply Ageless Foundation", "b": "CoverGirl", "y": 2020, "n": 7, "v": 0.00277, "h": ["#F9E4D6", "#EAC9B0", "#E9C7AE", "#EAC9AA", "#EABE9F", "#E3B49E", "#E3B59E"], "m": "#EAC9AA", "j": -0.143}, {"p": "PHYTO-PIGMENTS Flawless Serum Foundation", "b": "Juice Beauty", "y": 2021, "n": 10, "v": 0.01736, "h": ["#EAC6AC", "#E8C1A4", "#E3B493", "#D6A388", "#D0A787", "#C9957E", "#C78D69", "#AA7B61", "#9D6E55", "#90563A"], "m": "#C9957E", "j": 0.262}, {"p": "PRO Soft Focus Longwear Foundation", "b": "LORAC", "y": 2020, "n": 25, "v": 0.01851, "h": ["#E8CDB0", "#E8C3A6", "#F2C395", "#F2C28B", "#ECB481", "#D6B093", "#D2A176", "#C79D78", "#C99E75", "#C89173", "#D8A563", "#C79A70", "#C38D61", "#C39061", "#C3995E", "#C5895C", "#C48E56", "#C88343", "#B68252", "#AD643A", "#AD723A", "#976D4B", "#825E44", "#7A4526", "#704D28"], "m": "#C38D61", "j": -0.155}, {"p": "Peach Perfect Comfort Matte Foundation – Peaches and Cream Collection", "b": "Too Faced", "y": 2017, "n": 16, "v": 0.01322, "h": ["#FCD6C6", "#F8C8B1", "#EEC7A5", "#E9C5A7", "#D2AD8D", "#E69D77", "#D3AA85", "#C7A188", "#CC9782", "#D38F66", "#D08563", "#D5895D", "#C98768", "#D88159", "#AE775A", "#A85939"], "m": "#CC9782", "j": -0.226}, {"p": "Perfect Lasting Foundation", "b": "VDL", "y": 2021, "n": 15, "v": 0.01362, "h": ["#F3E3D9", "#F3E4D2", "#EAD4B9", "#EACDB7", "#E8D4B7", "#EECDAC", "#E7C5AA", "#E0BD9B", "#DEB591", "#DCB189", "#CEA078", "#CA9B71", "#C4946D", "#C38F68", "#BA7D4F"], "m": "#E0BD9B", "j": 0.199}, {"p": "Perfection Mist Airbrush Foundation", "b": "SEPHORA COLLECTION", "y": 2023, "n": 5, "v": 0.0046, "h": ["#F5E4CB", "#F1CBAE", "#F0C9A3", "#EDCEA2", "#E1A57F"], "m": "#F0C9A3", "j": -0.208}, {"p": "Photo Focus Dewy Foundation", "b": "Wet n Wild", "y": 2020, "n": 12, "v": 0.01293, "h": ["#DFC2B4", "#E4C6AC", "#E0C6AD", "#ECC097", "#D4B196", "#D0B598", "#D9A97B", "#D4B174", "#C5A375", "#C59559", "#B07D50", "#A9793C"], "m": "#D9A97B", "j": -0.192}, {"p": "PhotoFocus Liquid Foundation", "b": "Wet n Wild", "y": 2019, "n": 17, "v": 0.01847, "h": ["#EDBFA1", "#E8B698", "#E5B792", "#E5B391", "#D7A987", "#D59E7B", "#D39E7B", "#D09F76", "#CF9876", "#C6926F", "#C8976A", "#C18E62", "#AB6C3E", "#A76941", "#A15523", "#9F5424", "#8E5231"], "m": "#CF9876", "j": 0.06}, {"p": "PhotoFocus Stick Foundation", "b": "Wet n Wild", "y": 2019, "n": 12, "v": 0.01832, "h": ["#F9CF9F", "#F8C598", "#F1C296", "#ECB682", "#EBB17A", "#E3AE7E", "#E6A67B", "#D69B63", "#D68E61", "#CF844B", "#C27636", "#824F2A"], "m": "#E6A67B", "j": 0.225}, {"p": "Power Fabric Longwear High Cover Foundation SPF 25", "b": "Armani Beauty", "y": 2020, "n": 30, "v": 0.00832, "h": ["#E3B39E", "#ECB795", "#EBB194", "#E4AD96", "#DAA292", "#D7AC94", "#E4A382", "#D1AE92", "#CFA591", "#D5A783", "#D29F86", "#D0A386", "#D79B7D", "#CFA083", "#DA9878", "#D29A7D", "#D49A74", "#C69781", "#CC957B", "#CD9075", "#C79A77", "#C89475", "#C38B70", "#B98B6F", "#B2715E", "#B27754", "#B07350", "#A1755C", "#9D5E52", "#7E5046"], "m": "#D29A7D", "j": -0.182}, {"p": "Power Play Foundation", "b": "COVER FX", "y": 2021, "n": 38, "v": 0.02416, "h": ["#FBE0DA", "#FBE4D5", "#FAD1B7", "#F8CEAD", "#F4C5B1", "#F5C2AF", "#F5C7AC", "#DFB69D", "#E2AB92", "#DEB194", "#DDAE91", "#DCB190", "#DAAB8E", "#DB9E88", "#E3A37D", "#CCA187", "#CD9E83", "#DA9A6C", "#C6957B", "#CD9672", "#CF8B70", "#C5947A", "#D49260", "#B4856E", "#AE7D65", "#AE695A", "#AE7B54", "#B4744B", "#A16259", "#A2664E", "#A57048", "#955A53", "#995E49", "#9F6540", "#804F4E", "#845646", "#8D573D", "#6F4A42"], "m": "#CD9672", "j": -0.114}, {"p": "Premium Beauty Balm SPF 40", "b": "Dr. Jart+", "y": 2021, "n": 3, "v": 0.01099, "h": ["#D5AF9E", "#B1886C", "#AA7867"], "m": "#B1886C", "j": 0.166}, {"p": "Pressed Mineral Foundation", "b": "COVER FX", "y": 2021, "n": 38, "v": 0.02307, "h": ["#F9DFD4", "#F5E4D8", "#F8DBD3", "#F2D1B2", "#EDCDB7", "#EBCEB7", "#F3D0AD", "#EBCAB1", "#EBB6A5", "#E7C0A4", "#E4AC95", "#E2A490", "#E3B68E", "#D7AB8E", "#D5AB90", "#DCA985", "#DFA880", "#D7A57E", "#DBA479", "#D5937A", "#CA9B7C", "#CB9777", "#C89773", "#C39070", "#B78263", "#B7805B", "#B7825A", "#B0775A", "#AE7057", "#AF7753", "#A87355", "#AB764A", "#A26850", "#996A4D", "#925942", "#8C5844", "#976333", "#865A3E"], "m": "#D5937A", "j": 0.283}, {"p": "Pretty Fresh Foundation", "b": "ColourPop", "y": 2020, "n": 40, "v": 0.02367, "h": ["#EEE2D8", "#F0DFD4", "#F1DBD0", "#F0DCD0", "#EBDDD2", "#E6CFBA", "#E7D0B9", "#E1C7B7", "#E4C3B0", "#E0C9B2", "#E6C7AA", "#E2C2AD", "#D7B9A6", "#D9B6A3", "#D8B99D", "#D7B490", "#CCA792", "#CDA791", "#D4AE87", "#CDA082", "#CBA57E", "#C7A07B", "#C5987D", "#C99C75", "#C19276", "#BE9774", "#B1856C", "#B18068", "#AE8468", "#AC7F67", "#B3855F", "#A67C6B", "#A6775F", "#A37050", "#986A58", "#A56945", "#906253", "#855341", "#7C534A", "#6A483F"], "m": "#CBA57E", "j": 0.0}, {"p": "Pretty Natural Hydrating Foundation", "b": "Essence", "y": 2021, "n": 14, "v": 0.0193, "h": ["#D5AB86", "#D5A77C", "#D3A275", "#CD9B73", "#CA986B", "#C8956A", "#C89565", "#AC6F41", "#AC6E3D", "#A86E3D", "#A26936", "#8C5526", "#724620", "#76461A"], "m": "#AC6F41", "j": -0.214}, {"p": "Pretty in Bloom™ SPF 20 Flower-Infused Long-Wear Foundation", "b": "Origins", "y": 2022, "n": 5, "v": 0.01098, "h": ["#E3C59E", "#D8A982", "#C89A7A", "#AC735C", "#AC7259"], "m": "#C89A7A", "j": -0.292}, {"p": "Pro Coverage Liquid Foundation", "b": "L.A. Girl", "y": 2021, "n": 6, "v": 0.05392, "h": ["#E9E2DA", "#E5A57F", "#DAA980", "#C38752", "#7D482C", "#633B2B"], "m": "#C38752", "j": -0.162}, {"p": "Pro Filt'r Hydrating Longwear Foundation", "b": "FENTY BEAUTY by Rihanna", "y": 2023, "n": 50, "v": 0.02047, "h": ["#FCDAD8", "#FDDDC2", "#FFE3B6", "#F2D0A8", "#F3C7A5", "#F1CE9F", "#F1C29F", "#EAC1A3", "#EECC9E", "#EBC19C", "#ECC899", "#E9C19C", "#E8C29B", "#E5B792", "#E4B793", "#DEB08E", "#E7B485", "#DEB48E", "#EAB477", "#E3B07C", "#DBAD84", "#E6B477", "#DAA475", "#DAA674", "#D6A177", "#D4A477", "#D4A577", "#D49C75", "#D29A76", "#D49E72", "#D09B74", "#D1A16F", "#C2986B", "#C69666", "#C59264", "#C49663", "#AC7D5A", "#B07C52", "#B2784D", "#AB754D", "#B17646", "#9A6956", "#9C7153", "#9E6F50", "#A1744B", "#946B55", "#7D543E", "#7B553D", "#635550", "#734F40"], "m": "#D4A477", "j": -0.221}, {"p": "Pro Filt'r Soft Matte Longwear Foundation", "b": "FENTY BEAUTY by Rihanna", "y": 2025, "n": 49, "v": 0.01906, "h": ["#FEDBD8", "#FFDEC3", "#FFE3B5", "#FED0A7", "#FFC8A3", "#FEC29E", "#FDCF9E", "#F8C1A2", "#FACD9C", "#FAC29B", "#F9C998", "#F6C29A", "#F6C299", "#EFB592", "#F2B38C", "#EEB78F", "#F3B389", "#F8B481", "#EDB48B", "#FCB471", "#F7B470", "#F3AD72", "#ECA572", "#ECA871", "#E8A275", "#E5A778", "#E6A776", "#E59C75", "#E69D73", "#E4A673", "#E79F70", "#E59E71", "#D79762", "#CD926B", "#CF9664", "#D4965E", "#C58D6A", "#C38057", "#CE8045", "#C67A4B", "#C67943", "#A86E4C", "#AB6C49", "#A6634D", "#AF7142", "#97644E", "#94644C", "#66524C", "#784533"], "m": "#E8A275", "j": 0.107}, {"p": "Pro Filt'r Soft Matte Powder Foundation", "b": "FENTY BEAUTY by Rihanna", "y": 2020, "n": 45, "v": 0.03925, "h": ["#F9E6DF", "#F6DED8", "#F2D5C3", "#F3CFB4", "#EBD1BA", "#EDCFB3", "#EFCAAF", "#EAC4AB", "#E7C2AA", "#EDC5A1", "#E8C2A4", "#E9CC9F", "#E6B99A", "#E8B48C", "#E2B190", "#E3B08C", "#DDB08E", "#DAB179", "#D6A979", "#D2A37B", "#D79A74", "#D7A072", "#D29A70", "#D89B66", "#CB8D64", "#CB865D", "#C28354", "#C08553", "#B87E55", "#A57254", "#AC714B", "#A46B41", "#9A623E", "#9B5E3A", "#995E36", "#8D5435", "#8B5432", "#7D4C31", "#864C26", "#74432F", "#74452D", "#70432C", "#663B22", "#4E3530", "#5D3121"], "m": "#D29A70", "j": -0.227}, {"p": "Pro Longwear Nourishing Waterproof Foundation", "b": "MAC", "y": 2017, "n": 24, "v": 0.01962, "h": ["#F6C7A8", "#F5CBA6", "#F9CA9D", "#EDC6A8", "#F4CBA0", "#ECAF7A", "#E3B082", "#E5A77B", "#E2AA7B", "#E3A473", "#DF9C71", "#E29B6C", "#DC9E6F", "#E0976A", "#E49F65", "#DA9464", "#D69165", "#D79B63", "#AD6039", "#AE6538", "#AB6636", "#A95E37", "#8F512E", "#81472E"], "m": "#DC9E6F", "j": 0.004}, {"p": "Pro Matte Mixing Pigment", "b": "L.A. Girl", "y": 2020, "n": 4, "v": 0.04477, "h": ["#E3E3E3", "#DEAD5E", "#4460F3", "#965328"], "m": "#4460F3", "j": 0.117}, {"p": "Pro.Matte Foundation", "b": "L.A. Girl", "y": 2019, "n": 16, "v": 0.03158, "h": ["#EACFB1", "#F2CDA3", "#DEC9AE", "#EEBF92", "#D9AD80", "#D4A476", "#DB9F60", "#BE8F66", "#BD8E5F", "#B6875B", "#A87040", "#906239", "#7F5E44", "#925D2F", "#62433A", "#534139"], "m": "#BD8E5F", "j": 0.049}, {"p": "Pure Radiant Tinted Moisturizer Broad Spectrum SPF 30", "b": "NARS", "y": 2017, "n": 10, "v": 0.01135, "h": ["#E6CDB7", "#E4CCB4", "#E3C2AC", "#DAB89B", "#D8B096", "#D5AB88", "#CC9B7A", "#C79374", "#AD7E5E", "#AC735C"], "m": "#D5AB88", "j": -0.18}, {"p": "PurePressed Base Mineral Foundation Refill", "b": "jane iredale", "y": 2020, "n": 26, "v": 0.01208, "h": ["#EFE3D8", "#F3D7B9", "#FBD5B0", "#EDCFB9", "#E7C4A4", "#F1C699", "#E2BFA3", "#EAC599", "#E1BEA1", "#E2BF9B", "#DDB59A", "#E6B68F", "#DAB899", "#ECB183", "#ECB682", "#E7AA7B", "#E2AF7E", "#E2A77D", "#E4A96D", "#D7A27A", "#CA8B5C", "#BA906A", "#BF9063", "#B58561", "#9B6D59", "#966854"], "m": "#ECB183", "j": 0.182}, {"p": "Quick Fix Body Foundation Stick", "b": "Dermablend", "y": 2020, "n": 7, "v": 0.00681, "h": ["#F5C799", "#F6CB95", "#E2B290", "#CB9C7F", "#DA9B67", "#CD9F68", "#CA8F5C"], "m": "#CB9C7F", "j": 0.129}, {"p": "Re(marc)able Full Cover Foundation Concentrate", "b": "Marc Jacobs Beauty", "y": 2020, "n": 1, "v": null, "h": ["#95532C"], "m": "#95532C", "j": 0.143}, {"p": "Reboot Active Care Revitalizing Foundation", "b": "MAKE UP FOR EVER", "y": 2024, "n": 23, "v": 0.01862, "h": ["#E3C5AE", "#E2C2A5", "#D4B295", "#D2AF8F", "#D2B08D", "#CEAB8B", "#CDA98A", "#D1AA84", "#D1A883", "#CD9F83", "#D0A47E", "#C5A087", "#CC9B7A", "#CC9C78", "#CF9C71", "#C28B67", "#C68D5E", "#AE7B58", "#B37A52", "#9F6B45", "#72493A", "#703E2A", "#664334"], "m": "#C5A087", "j": -0.221}, {"p": "Rénergie Lift Makeup Lightweight Liquid Foundation SPF 27", "b": "Lancôme", "y": 2020, "n": 23, "v": 0.01346, "h": ["#FCFCFC", "#F1E6D9", "#E8C6A6", "#DDC7AE", "#D3A98B", "#D6A784", "#DCA67D", "#D7A87E", "#D8A47C", "#DCA473", "#DA9C74", "#D2A17A", "#D1A479", "#D69D71", "#DB9B68", "#CF9573", "#CC9B73", "#C79976", "#C78E6A", "#CB8C63", "#D18A58", "#AC6C44", "#AB5F36"], "m": "#D2A17A", "j": -0.226}, {"p": "Rōsilliance™ Organic BB+ Cream SPF 30", "b": "COOLA", "y": 2022, "n": 3, "v": 0.00628, "h": ["#C89D8D", "#DB9B78", "#A87766"], "m": "#DB9B78", "j": 0.257}, {"p": "SEA Water Foundation Broad Spectrum SPF 15", "b": "Tarte", "y": 2019, "n": 28, "v": 0.01624, "h": ["#F4E0D7", "#F5D8CC", "#F8DBC6", "#F5CCB4", "#F4CFB4", "#F4D1B4", "#F4C7B3", "#F3CDB0", "#F3C6A9", "#EFC8AC", "#EDC6AE", "#EDC4AE", "#EDC3AB", "#E8C5A8", "#E5C1A0", "#E0C4A0", "#DDBF95", "#DCB089", "#D9A98A", "#E0A97E", "#D4A084", "#D7A081", "#D09F82", "#B08062", "#AE7C61", "#A97455", "#966E5C", "#90695A"], "m": "#E5C1A0", "j": -0.061}, {"p": "SKIN FEELS GOOD Skin Nourishing Foundation", "b": "Lancôme", "y": 2019, "n": 14, "v": 0.01332, "h": ["#EDDCCA", "#E7BFAC", "#E0C5A7", "#D6AB96", "#D8A38D", "#D4A58F", "#DCA77F", "#D0A289", "#C49A8F", "#D29F80", "#C4927D", "#AF7D6F", "#A36548", "#7E6963"], "m": "#D0A289", "j": -0.119}, {"p": "Say What?! Foundation", "b": "UOMA Beauty", "y": 2019, "n": 44, "v": 0.02219, "h": ["#EEDDD1", "#EDCDB7", "#EDC8B6", "#EAC0AA", "#E5BFAC", "#EAC0A7", "#E9BDA7", "#E7BDA8", "#EAC3A4", "#E5C0A5", "#E5B6A4", "#E8B699", "#E9B894", "#E2B698", "#E8B78B", "#E1B08E", "#E3A47B", "#D6A584", "#E4A071", "#D39C7D", "#D29C70", "#CA8F6D", "#D69060", "#C58E6B", "#CA8050", "#CE7A4A", "#C48152", "#C07B54", "#C27A50", "#BA7B50", "#B36B45", "#B27145", "#AE6E48", "#AC6B49", "#B26842", "#AD6E42", "#AE6640", "#B0693B", "#AD6A3D", "#AD6238", "#995B38", "#89583B", "#71452E", "#694534"], "m": "#D69060", "j": -0.007}, {"p": "Screen Queen Foundation", "b": "Milani", "y": 2020, "n": 43, "v": 0.04547, "h": ["#FBE9DB", "#F7E3D4", "#F6D7B9", "#F8D1B2", "#F8CDAD", "#F4D4AE", "#EFCBB1", "#F2CBAC", "#F4CCA9", "#F4C79E", "#E9BD97", "#EDBE8F", "#E9B98B", "#E8B88C", "#E4AF80", "#E7AA7B", "#D7B189", "#DEAA81", "#DDB181", "#DEA87C", "#DCA879", "#D9A677", "#D49F77", "#D69D6F", "#CA9163", "#C69563", "#BE8B64", "#C98E59", "#BE8557", "#B37741", "#B5773E", "#AA6C39", "#99653E", "#975F36", "#995E2D", "#724829", "#614036", "#684229", "#57352F", "#54332A", "#432C2A", "#392928", "#2F2828"], "m": "#D9A677", "j": 0.098}, {"p": "Serum Foundation", "b": "The Ordinary", "y": 2020, "n": 19, "v": 0.02243, "h": ["#F5E8D7", "#F4E8D7", "#F7E5D2", "#F3E7D5", "#EED7B7", "#EDD5B3", "#EFD4AE", "#EED6A9", "#EDD6A9", "#ECD3A9", "#E8D1A7", "#EAC596", "#D8B07D", "#CFA071", "#CBA16A", "#C69264", "#B47D57", "#9A6D4F", "#986749"], "m": "#ECD3A9", "j": 0.273}, {"p": "Shameless Youthful-Look 24H Foundation SPF 25", "b": "Marc Jacobs Beauty", "y": 2020, "n": 1, "v": null, "h": ["#623212"], "m": "#623212", "j": -0.128}, {"p": "Sheer Finish Pressed Setting Powder", "b": "Bobbi Brown", "y": 2021, "n": 4, "v": 0.00046, "h": ["#F7DFB7", "#FED3B0", "#F8D3B2", "#F5C4A2"], "m": "#F8D3B2", "j": 0.255}, {"p": "Sheer Glow Foundation", "b": "NARS", "y": 2021, "n": 30, "v": 0.03754, "h": ["#FEFEFE", "#FEFEFD", "#F6DCB8", "#FBD6AC", "#FBCAA9", "#EDC9B3", "#EDC3AA", "#F3C098", "#EAC29F", "#EEC398", "#E5B997", "#E3BA96", "#EFBA88", "#ECB287", "#E8B28B", "#E6B68A", "#D6AB7E", "#D6A46F", "#D2986B", "#CB8959", "#C88851", "#B57549", "#B47238", "#A56A43", "#A7673A", "#955A38", "#9D5F2E", "#915737", "#805133", "#824A25"], "m": "#E6B68A", "j": -0.285}, {"p": "Silk Crème Moisturizing Photo Edition Foundation", "b": "Laura Mercier", "y": 2020, "n": 16, "v": 0.00905, "h": ["#FEDAC5", "#F2C5AF", "#F6D4A8", "#F1CAAD", "#E8C5B3", "#F1CBA9", "#E2C9AA", "#DDC6AD", "#E5C5A4", "#E2C2A6", "#DFAE96", "#E2AE8C", "#E4AD7F", "#CE9376", "#C89574", "#977267"], "m": "#E5C5A4", "j": 0.033}, {"p": "Silk Crème Oil Free Photo Edition Foundation", "b": "Laura Mercier", "y": 2017, "n": 2, "v": 0.00372, "h": ["#FEDAC5", "#EAC5AD"], "m": "#EAC5AD", "j": 0.08}, {"p": "Silk Foundation Elixir", "b": "Physicians Formula", "y": 2020, "n": 7, "v": 0.01123, "h": ["#E5C3A8", "#D8B191", "#D3A88B", "#C69976", "#B1865F", "#B17E59", "#A87E5A"], "m": "#C69976", "j": -0.236}, {"p": "Simply Ageless 3-In-1 Liquid Foundation", "b": "CoverGirl", "y": 2017, "n": 13, "v": 0.00234, "h": ["#F0CBB0", "#EECAAF", "#E8BFA1", "#EBBD9E", "#E9B99D", "#DEB098", "#E0B893", "#DFB091", "#D8B395", "#DEB087", "#D1AB92", "#DAB087", "#D19C7A"], "m": "#E0B893", "j": -0.216}, {"p": "Skin Esteem Organic Liquid Foundation", "b": "Antonym", "y": 2021, "n": 6, "v": 0.00653, "h": ["#EBC5B0", "#E4BFB1", "#D5B1A1", "#CDB0A0", "#CBA28F", "#B0867B"], "m": "#CDB0A0", "j": -0.049}, {"p": "Skin Foundation SPF 15", "b": "Bobbi Brown", "y": 2017, "n": 24, "v": 0.02344, "h": ["#F6E5DA", "#F4E3D2", "#F2D6C5", "#F2DCC4", "#F0D3C3", "#EDCAC3", "#F0D5BF", "#EFC9AF", "#ECC9AB", "#E8C7AB", "#EEC5A2", "#E9C5A4", "#E1B29F", "#E6B395", "#D2A482", "#CD997A", "#C18E78", "#C18B6A", "#D07F52", "#CF8752", "#B07861", "#A1725F", "#B0663E", "#854D33"], "m": "#E1B29F", "j": 0.28}, {"p": "Skin Foundation Stick", "b": "Bobbi Brown", "y": 2024, "n": 29, "v": 0.02102, "h": ["#F1D6C1", "#EDC7A5", "#E3C3A1", "#E4C3A0", "#E3C3A0", "#E1B793", "#DDAC90", "#E0B188", "#DCB086", "#E1B07E", "#DEB07D", "#D2A57D", "#D0A670", "#D09E6D", "#B69982", "#CA965D", "#C89251", "#B17C5E", "#B06A52", "#B46D46", "#B27845", "#B17744", "#B27043", "#9C6D4B", "#966B43", "#916847", "#8B5B49", "#734F41", "#57423B"], "m": "#B69982", "j": 0.058}, {"p": "Skin Long-Wear Fluid Powder Foundation SPF 20", "b": "Bobbi Brown", "y": 2020, "n": 2, "v": 0.00582, "h": ["#CC9F7B", "#B3775D"], "m": "#B3775D", "j": 0.26}, {"p": "Skin Long-Wear Weightless Foundation SPF 15", "b": "Bobbi Brown", "y": 2017, "n": 40, "v": 0.01501, "h": ["#FCDBC2", "#F5C7AB", "#E9C3B1", "#EAC4A9", "#EDAF8D", "#E2AC95", "#E0B396", "#DFB196", "#DDAE91", "#DBAB91", "#D7AC8F", "#D3A58E", "#DDAB83", "#D6AA8A", "#D3AE8B", "#D5A685", "#D7A183", "#DEA77B", "#DF9B79", "#DB9E7A", "#D3AE80", "#D49879", "#D99D73", "#D7A273", "#CC9979", "#CE9176", "#CEA26E", "#C59576", "#CE976A", "#C5826A", "#C78D65", "#AF7263", "#AC6E5D", "#AC7245", "#AD6B3F", "#945344", "#94553F", "#835B4A", "#864F44", "#904A29"], "m": "#D3AE80", "j": 0.183}, {"p": "Skin Love Weightless Blur Foundation", "b": "BECCA Cosmetics", "y": 2019, "n": 5, "v": 0.00589, "h": ["#B37846", "#A1643D", "#7C4F32", "#794D30", "#73462B"], "m": "#7C4F32", "j": -0.02}, {"p": "Skin Perfecting Healthy Biome Makeup", "b": "Almay", "y": 2021, "n": 6, "v": 0.00146, "h": ["#DFB691", "#D9A881", "#D8B07C", "#D7A173", "#C79F82", "#D49D62"], "m": "#D7A173", "j": 0.171}, {"p": "Skinsurance Max Coverage Silky Foundation", "b": "J.Cat Beauty", "y": 2020, "n": 15, "v": 0.01784, "h": ["#FDEBDD", "#FEE4D3", "#FCD7B9", "#FCCEB5", "#FCD1AF", "#FBC8A0", "#F8C49C", "#EFB896", "#F0B38F", "#F6AF71", "#EFAA72", "#E29966", "#DA895C", "#C77655", "#A75D44"], "m": "#EFB896", "j": -0.289}, {"p": "Smart Shade Skintone Matching Makeup", "b": "Almay", "y": 2020, "n": 5, "v": 0.01971, "h": ["#EFE1D2", "#F5CCB9", "#D2A28C", "#C79270", "#BA8565"], "m": "#D2A28C", "j": -0.235}, {"p": "Smooth Finish Foundation Powder", "b": "Laura Mercier", "y": 2020, "n": 18, "v": 0.01488, "h": ["#F9D0B4", "#FCC7A1", "#FBC79F", "#FCCD98", "#F4C393", "#FDC185", "#FAC186", "#E9B485", "#DB9D6D", "#D09C75", "#C49A7F", "#D99F68", "#D49B69", "#C7895D", "#C98153", "#C68355", "#A06A44", "#9B6345"], "m": "#D09C75", "j": 0.198}, {"p": "Smooth Liquid Camo Foundation", "b": "Dermablend", "y": 2021, "n": 14, "v": 0.02144, "h": ["#F6D7B1", "#F5D4AC", "#E1C79B", "#E5B48B", "#E1B17A", "#D7A96F", "#D5A26F", "#C3966D", "#D29655", "#C58251", "#C6874F", "#AA6635", "#A16B38", "#7C472E"], "m": "#C3966D", "j": 0.178}, {"p": "Soft Matte Complete Foundation", "b": "NARS", "y": 2020, "n": 30, "v": 0.03376, "h": ["#FCE6C9", "#F7D4C4", "#F4CCAD", "#FAD4A3", "#F9C9A4", "#F7C899", "#E7C2A9", "#EEC29F", "#EDC192", "#E3B392", "#E4B78E", "#E2AE84", "#E2AA83", "#D8A370", "#D39B73", "#D29772", "#D89469", "#C99162", "#C3885F", "#C1815B", "#B37553", "#A96E51", "#A76D44", "#A26542", "#915D46", "#774C39", "#795036", "#754632", "#663D33", "#5C3B27"], "m": "#D29772", "j": -0.16}, {"p": "Sports BB SPF 50+", "b": "Shiseido", "y": 2021, "n": 2, "v": 0.00347, "h": ["#F4C9A0", "#DEAD82"], "m": "#DEAD82", "j": 0.018}, {"p": "Stay Matte Oil-Free Makeup", "b": "Clinique", "y": 2021, "n": 19, "v": 0.02325, "h": ["#F4DFCF", "#F1C9AE", "#F1BF9E", "#E5BD9F", "#E8BD99", "#DEB192", "#E2B185", "#DDAB86", "#D6A682", "#DBA879", "#D09B73", "#C89B71", "#D38F57", "#C88852", "#BF7B43", "#B3743E", "#8F5435", "#995D2A", "#845134"], "m": "#DBA879", "j": 0.064}, {"p": "Stay Matte Powder Foundation", "b": "NYX Professional Makeup", "y": 2021, "n": 5, "v": 0.00059, "h": ["#F4D2AB", "#EAD2AE", "#E9C39F", "#ECC79B", "#E6C59C"], "m": "#E9C39F", "j": 0.221}, {"p": "Stay Naked The Fix Powder Foundation", "b": "Urban Decay Cosmetics", "y": 2020, "n": 21, "v": 0.01641, "h": ["#FCEEDE", "#F3E0D6", "#F4D3B9", "#F3D2B8", "#F1D3B4", "#F6CDA9", "#EECBA1", "#E8C5A3", "#E6C0A2", "#E9C498", "#EAB789", "#DFB48F", "#DFB585", "#E1AF7D", "#D7A271", "#CF9C71", "#D3985A", "#CF905D", "#B57955", "#B78252", "#A1694C"], "m": "#EAB789", "j": 0.062}, {"p": "Stay Naked Weightless Liquid Foundation", "b": "Urban Decay Cosmetics", "y": 2019, "n": 45, "v": 0.02653, "h": ["#DEB995", "#DEB695", "#E5B88E", "#E4B88E", "#D3B38E", "#DAB386", "#D7AA83", "#C6A788", "#C6A584", "#C4A382", "#CB9F7A", "#C3A67E", "#C09979", "#BE9771", "#B89575", "#BA9672", "#B4916B", "#B48A60", "#A98467", "#AE8656", "#A9845A", "#AE8354", "#A98056", "#A87953", "#9F7D5B", "#A37952", "#9D7249", "#97714B", "#835E40", "#835C3F", "#815F40", "#7C5941", "#77523D", "#73543F", "#6D4D3C", "#69523C", "#5E4134", "#5B4336", "#5E4230", "#543F35", "#563831", "#4E312D", "#4E332B", "#463631", "#392B27"], "m": "#A98056", "j": -0.052}, {"p": "Stay-Matte Sheer Pressed Powder", "b": "Clinique", "y": 2024, "n": 14, "v": 0.01202, "h": ["#F6DAC2", "#F3D9C2", "#FDC8AF", "#FDCCAC", "#EDCFB6", "#FEC2A1", "#FCC3A0", "#D7B7A2", "#D6B19D", "#D2A991", "#CDA58E", "#C5957F", "#C4957A", "#9B715F"], "m": "#D7B7A2", "j": -0.075}, {"p": "Stick Foundation", "b": "Anastasia Beverly Hills", "y": 2024, "n": 4, "v": 0.01633, "h": ["#DDAE8F", "#9D7568", "#9E7564", "#7E5D53"], "m": "#9E7564", "j": -0.044}, {"p": "Stripped Nude Skin Tint", "b": "KEVYN AUCOIN", "y": 2020, "n": 9, "v": 0.01433, "h": ["#FCDBC3", "#F2D3B1", "#F0CAAD", "#ECC4AC", "#EDC19C", "#EBAC8F", "#ECB28D", "#D6A27E", "#B3755A"], "m": "#EDC19C", "j": 0.091}, {"p": "Studio Fix Fluid SPF 15 Foundation", "b": "MAC", "y": 2017, "n": 60, "v": 0.01721, "h": ["#FEE3D0", "#FED7B3", "#FEC9AA", "#F2D7AC", "#EFD1AD", "#E4CDB8", "#ECCFA5", "#EBC9A3", "#E0C8AE", "#FBBF92", "#ECCDA1", "#F2C898", "#EFC59B", "#EFCB9B", "#E0C7A9", "#E0C1A2", "#DCBDA4", "#F1C48E", "#DBBDA0", "#E8BD8F", "#DABD98", "#D8B592", "#D5B193", "#DAB28D", "#D9B78E", "#DFBA88", "#D5AD88", "#D3B18A", "#D1A88A", "#D3B486", "#D1AE87", "#CFAE82", "#D1AC7F", "#CFA87F", "#CFA67E", "#CFA97A", "#CBA276", "#C8A176", "#D7A463", "#C5996F", "#C4946A", "#D79154", "#DB8750", "#D5854F", "#CF8E53", "#C3995E", "#B9845A", "#B58459", "#B28356", "#B28051", "#AD7B50", "#B27948", "#A9734E", "#A77247", "#9F714E", "#9D683B", "#9C6136", "#98572A", "#9C5024", "#744E38"], "m": "#D1AE87", "j": 0.22}, {"p": "Studio Fix Powder Plus Foundation", "b": "MAC", "y": 2017, "n": 50, "v": 0.00884, "h": ["#FEEAD9", "#F5DFCF", "#F3D3B9", "#F1D1B7", "#EED2B9", "#ECCFBA", "#F2D4AF", "#EED1AF", "#EACFB2", "#EFCBAB", "#F0CEA9", "#F1CBA7", "#E8C5AF", "#F1C9A5", "#F0CDA5", "#F3CEA2", "#EBC8A8", "#EDC4A6", "#F0CFA2", "#F0CEA0", "#F1CA9F", "#EFC2A1", "#F2C99D", "#F2C79D", "#ECC69F", "#EDC19D", "#EDB694", "#F3C18D", "#F4C48A", "#E9C491", "#E3BA97", "#E8B988", "#E8B383", "#E8B27C", "#DFB276", "#D5A87E", "#DCA972", "#D8A273", "#EC985F", "#D8A971", "#D79F70", "#D9A46E", "#CE9A72", "#D49C69", "#D39663", "#D08260", "#DA7C4E", "#C29061", "#C08E62", "#9F7151"], "m": "#EDC19D", "j": -0.028}, {"p": "Studio Fix Soft Matte Foundation Stick", "b": "MAC", "y": 2019, "n": 26, "v": 0.01756, "h": ["#F4C298", "#F1C097", "#F5B58A", "#F1B789", "#EFB27E", "#E9B483", "#E5AB7D", "#E4A677", "#E4A373", "#E9A66E", "#E99D6C", "#E1A068", "#DEA166", "#E0985F", "#D69362", "#CA8B6D", "#D39860", "#D7965B", "#D79057", "#C27C4B", "#AC643B", "#AD6433", "#A15833", "#925B37", "#955533", "#653A29"], "m": "#E0985F", "j": -0.151}, {"p": "Studio Skin 24 Hour Full Coverage Waterproof Foundation", "b": "Smashbox", "y": 2021, "n": 37, "v": 0.01619, "h": ["#F8CDA7", "#F4C59C", "#F0BE93", "#E6AE87", "#E5AC81", "#E3AA7D", "#DFAE80", "#E0A77B", "#DDA779", "#DCA879", "#DEA973", "#D59E75", "#D1A378", "#D5A06F", "#D39F70", "#D39D6F", "#D29E6F", "#D29D6C", "#CB9C72", "#D19C6A", "#CF9D6A", "#CC9669", "#CC9668", "#C89766", "#C59264", "#C08C5C", "#BF8C5C", "#A7724E", "#A3754F", "#956841", "#8A634A", "#8A6446", "#865E47", "#7C5442", "#765644", "#745744", "#6A4C3C"], "m": "#CB9C72", "j": -0.158}, {"p": "Studio Skin 24 Hour Oil-Free Hydra Foundation", "b": "Smashbox", "y": 2020, "n": 29, "v": 0.03645, "h": ["#F9E4D7", "#F5E2D6", "#FCD3A8", "#F1C6B2", "#F1D1B1", "#FCCCA4", "#FCC69D", "#F6C6A2", "#F0CBA7", "#F3C0A3", "#FCC599", "#F8C79B", "#F6C298", "#F9C28D", "#F4C28B", "#EEB17C", "#F0AB70", "#ECAC74", "#EEAD6D", "#E69D60", "#E19458", "#E29052", "#E48947", "#AA603E", "#9D532E", "#7F402E", "#693B2E", "#65362C", "#5E372C"], "m": "#F4C28B", "j": 0.148}, {"p": "Studio Waterweight SPF 30 Foundation", "b": "MAC", "y": 2021, "n": 15, "v": 0.00185, "h": ["#F0CDAF", "#F0C7A7", "#EAC5AB", "#EEC3A3", "#EFC3A0", "#E2B49F", "#E9B697", "#EDB78F", "#EBB490", "#ECB58F", "#EAAF8C", "#E5A78E", "#E6AB83", "#EBAE7C", "#DA9E6C"], "m": "#EDB78F", "j": 0.19}, {"p": "Sublime Perfection Foundation", "b": "PAT McGRATH LABS", "y": 2020, "n": 30, "v": 0.04281, "h": ["#F7E3CD", "#F6DCCD", "#FBD9C5", "#F5D9C1", "#F1C3AE", "#F0C9AE", "#EFC9AE", "#F2C5A4", "#ECBEA0", "#EEB395", "#DDAE86", "#D3A878", "#C9A079", "#C79266", "#B78D6A", "#C68658", "#C2835A", "#AF7A4F", "#A66C4C", "#A06E4F", "#AD6941", "#9E6243", "#9A5F3E", "#976041", "#94623E", "#9B5A35", "#81492B", "#5D3420", "#513624", "#512F22"], "m": "#C68658", "j": -0.237}, {"p": "Sunshine Skin Tint SPF 30", "b": "MILK MAKEUP", "y": 2024, "n": 2, "v": 0.00323, "h": ["#F0D6BF", "#E8C09E"], "m": "#E8C09E", "j": -0.26}, {"p": "Super Serum Skin Tint SPF 40 Foundation", "b": "ILIA", "y": 2020, "n": 14, "v": 0.02771, "h": ["#FEE4D1", "#F3D8C4", "#FAC7A3", "#EDC5A7", "#DCAE91", "#DFAB87", "#DE9E7C", "#CD9B75", "#CB9876", "#C48160", "#A16554", "#A66F49", "#835142", "#6E5044"], "m": "#CD9B75", "j": 0.057}, {"p": "Super Stay Full Coverage Foundation", "b": "Maybelline", "y": 2021, "n": 22, "v": 0.02757, "h": ["#E8CEB3", "#E5C3A9", "#E1C3AB", "#DEC6AD", "#E9C797", "#DEC19F", "#E0BD9B", "#ECBE8B", "#E3B791", "#D6B793", "#CEA786", "#CAA183", "#C4A682", "#C69A76", "#C69475", "#BF9E73", "#B1805F", "#A16D3A", "#935F3F", "#775039", "#67442E", "#5D4233"], "m": "#CAA183", "j": -0.212}, {"p": "SuperStay Full Coverage Powder Foundation", "b": "Maybelline", "y": 2021, "n": 12, "v": 0.03098, "h": ["#F5EFE6", "#F7EEE3", "#F4E6D9", "#F3E6D9", "#F1E6D4", "#EBD7B4", "#E9CA9E", "#E3B98E", "#E0BA83", "#C69975", "#9B7355", "#836355"], "m": "#E9CA9E", "j": 0.195}, {"p": "Superbalanced Makeup", "b": "Clinique", "y": 2021, "n": 5, "v": 0.00417, "h": ["#FAFAF9", "#F9F9F9", "#F9F8F7", "#F9F7F5", "#EFAD95"], "m": "#F9F8F7", "j": -0.114}, {"p": "Superbalanced Silk Makeup Broad Spectrum 15", "b": "Clinique", "y": 2020, "n": 2, "v": 0.00085, "h": ["#A1735A", "#956851"], "m": "#956851", "j": -0.214}, {"p": "Superpowder Double Face Makeup", "b": "Clinique", "y": 2021, "n": 6, "v": 0.00899, "h": ["#F9F9F8", "#EDC0A4", "#E8C1A2", "#E8BD9A", "#E4B190", "#DCB390"], "m": "#E8BD9A", "j": 0.253}, {"p": "Surreal Skin Foundation Wand", "b": "surratt beauty", "y": 2021, "n": 12, "v": 0.01865, "h": ["#F5CFAC", "#EFC3A0", "#E4B68F", "#DFB385", "#C49066", "#AF7F58", "#B17D54", "#AE7E56", "#AB7351", "#A3704E", "#A66942", "#A06039"], "m": "#B17D54", "j": -0.201}, {"p": "Synchro Skin Self-Refreshing Custom Finish Powder Foundation", "b": "Shiseido", "y": 2021, "n": 1, "v": null, "h": ["#E9B493"], "m": "#E9B493", "j": -0.129}, {"p": "Synchro Skin Self-Refreshing Foundation SPF 30", "b": "Shiseido", "y": 2024, "n": 28, "v": 0.01979, "h": ["#F9E7CC", "#FAE3C3", "#F7DFC4", "#F6DCC2", "#F5D3B4", "#F6D6B1", "#F3CEB3", "#F1CFB3", "#F5D3AE", "#F5D0AC", "#F6D0AA", "#EDCEB2", "#EFCDB0", "#F6CFA8", "#F3CDA9", "#ECCBAB", "#EBC7AA", "#EBC19F", "#E6AE89", "#E1AB88", "#CF9478", "#C59B74", "#C28C74", "#AE8262", "#AF8259", "#AD7459", "#8F5B52", "#815D50"], "m": "#F3CDA9", "j": -0.208}, {"p": "TRUE COLOR Mineral Matte Crème Powder Foundation SPF 15", "b": "BLK/OPL", "y": 2021, "n": 10, "v": 0.00755, "h": ["#B47E58", "#B87F54", "#A77756", "#865F44", "#8F5E3B", "#8A5E3F", "#895937", "#835839", "#66442D", "#5F4132"], "m": "#8A5E3F", "j": -0.231}, {"p": "TRUE COLOR Pore Perfecting Crème Powder Foundation", "b": "BLK/OPL", "y": 2021, "n": 8, "v": 0.00959, "h": ["#C28A5E", "#B87F54", "#A77756", "#8A5E3F", "#895937", "#835839", "#734B35", "#634533"], "m": "#895937", "j": -0.287}, {"p": "TRUE COLOR Skin Perfecting Stick Foundation SPF 15", "b": "BLK/OPL", "y": 2021, "n": 12, "v": 0.00891, "h": ["#C28A5E", "#B98055", "#A77655", "#A26E48", "#8B5F42", "#8A5E3F", "#8A5838", "#835839", "#734B35", "#644634", "#67442E", "#5F4132"], "m": "#8A5838", "j": -0.267}, {"p": "Teint Couture City Balm Radiant Perfecting Skin Tint SPF 25", "b": "Givenchy", "y": 2020, "n": 1, "v": null, "h": ["#45312E"], "m": "#45312E", "j": -0.195}, {"p": "Teint Couture Everwear 24H Foundation SPF 20", "b": "Givenchy", "y": 2020, "n": 3, "v": 0.00287, "h": ["#E2AC8D", "#CB9278", "#C89475"], "m": "#CB9278", "j": -0.268}, {"p": "Teint Idole Ultra Longwear Foundation Stick SPF 21", "b": "Lancôme", "y": 2020, "n": 11, "v": 0.00599, "h": ["#DEB997", "#E4B68F", "#DDB695", "#E0B390", "#DFB58A", "#DFAF85", "#D3AB84", "#D1A173", "#CE9B70", "#C69469", "#AC7A49"], "m": "#DFAF85", "j": 0.055}, {"p": "Teint Idole Ultra Wear 24H Long Wear Foundation", "b": "Lancôme", "y": 2021, "n": 46, "v": 0.03342, "h": ["#FEFEFD", "#FDFDFD", "#FEF3ED", "#E3B999", "#E2B593", "#CFBFA5", "#DDB896", "#E1B791", "#E3B58E", "#E2B68E", "#DFB290", "#DEB390", "#DCB392", "#DEAF8E", "#DFB58B", "#DFB48A", "#DEB387", "#DFAF85", "#DAAA84", "#C6B194", "#DDB07C", "#D6AA83", "#D3AC85", "#D3AD85", "#D2AC85", "#DFA774", "#D1AA81", "#D1A173", "#C4A577", "#D39C64", "#CF9A65", "#C99366", "#C49368", "#C38960", "#C08D5F", "#AC7A4A", "#A67445", "#B17539", "#856447", "#894D27", "#854C27", "#7C4726", "#724025", "#724024", "#5D392B", "#583523"], "m": "#D3AD85", "j": 0.108}, {"p": "The Etherealist Foundation", "b": "KEVYN AUCOIN", "y": 2021, "n": 14, "v": 0.00939, "h": ["#D2B1A0", "#D2B49D", "#D6B294", "#CDA999", "#C9A490", "#C8A88D", "#C79D89", "#C5A086", "#C1977E", "#C19879", "#AF815C", "#9D725A", "#A07454", "#8F6454"], "m": "#C5A086", "j": -0.064}, {"p": "The Healthy Foundation SPF 20", "b": "Physicians Formula", "y": 2021, "n": 2, "v": 0.00033, "h": ["#704324", "#673A1D"], "m": "#673A1D", "j": -0.109}, {"p": "The Luminous Lifting Cushion Foundation SPF 20 + Refill", "b": "La Mer", "y": 2024, "n": 12, "v": 0.0097, "h": ["#F3D2C2", "#F3CCBD", "#F0C4AB", "#E8CAB3", "#E3C8B3", "#DFC0AB", "#DEB196", "#C9A493", "#D0A589", "#BF9C8B", "#BF9878", "#AA816E"], "m": "#DEB196", "j": 0.003}, {"p": "The Soft Fluid Long Wear Foundation SPF 20", "b": "La Mer", "y": 2021, "n": 23, "v": 0.02697, "h": ["#FDE2CA", "#F6D1BE", "#F9DBB7", "#F5D4B1", "#EEC8B5", "#EEC6AD", "#F3C4A6", "#F0C3A6", "#EFC9A5", "#F0C2A1", "#F4BF9D", "#DCAF8D", "#CAA493", "#D7A986", "#C7A28E", "#C6856F", "#D09B5F", "#C28B69", "#B28C75", "#B18D74", "#AC826E", "#814C33", "#5D2D18"], "m": "#DCAF8D", "j": 0.225}, {"p": "Tinted Cover Foundation", "b": "NUDESTIX", "y": 2020, "n": 13, "v": 0.03823, "h": ["#F3DFD7", "#F2DBD3", "#E8C5B9", "#E3BDAC", "#DEB8A5", "#D2A890", "#D69F7F", "#CC8D6C", "#C08560", "#AC7446", "#976136", "#8B542B", "#824E2B"], "m": "#D69F7F", "j": 0.211}, {"p": "Tinted Face Oil Foundation", "b": "Kosas", "y": 2019, "n": 16, "v": 0.03378, "h": ["#F1DECA", "#F3D8C0", "#E3BFA5", "#D8B292", "#D7AB89", "#DAA685", "#CBA98B", "#D2AE80", "#BF997B", "#B1763E", "#92634E", "#855E4D", "#A06728", "#8C4C31", "#98591E", "#6D4637"], "m": "#BF997B", "j": -0.274}, {"p": "Tinted Moisturizer Broad Spectrum SPF 20 - Oil Free", "b": "Laura Mercier", "y": 2017, "n": 30, "v": 0.0128, "h": ["#F6DAC4", "#F6CCAC", "#E8C4AE", "#F3C69C", "#E4C4A9", "#E7AF8F", "#E2B18A", "#E0AB84", "#DDAA87", "#DAAE88", "#D7AC8B", "#D8AB89", "#D7A388", "#DDAB81", "#DCAB7F", "#DBA57E", "#D6A182", "#D8A87E", "#D6A679", "#D2A279", "#CAA07E", "#D19676", "#D4A372", "#CA916F", "#C58362", "#AC7244", "#AB7344", "#A46B40", "#A05D3C", "#97613E"], "m": "#DBA57E", "j": -0.191}, {"p": "Tinted Moisturizer Natural Skin Perfector Broad Spectrum SPF 30", "b": "Laura Mercier", "y": 2017, "n": 34, "v": 0.01454, "h": ["#E6CCB4", "#E5CBB5", "#E4CBB4", "#E6C8B1", "#EEC7A8", "#E4CAB2", "#ECC6A7", "#E7C6A3", "#E6C4A2", "#DBC1A4", "#DAB397", "#E0B28B", "#DFB38B", "#D3B494", "#CFB193", "#DAAF88", "#E3B27E", "#D9AD86", "#CEAF91", "#D6AE86", "#D9AB81", "#D5AB84", "#D7AA7F", "#B38964", "#B28964", "#B3815E", "#B17F5E", "#AA7B5C", "#A8795B", "#A47355", "#A17053", "#A17052", "#9E6E50", "#85614F"], "m": "#D9AD86", "j": -0.158}, {"p": "Total Control Pro Drop Foundation", "b": "NYX Professional Makeup", "y": 2021, "n": 27, "v": 0.02963, "h": ["#FDE2D0", "#FDCDB9", "#E7BA9B", "#E4B69C", "#DAB7A3", "#DCB89E", "#DBA583", "#CDA17C", "#CE9778", "#CD9B79", "#CC966F", "#C49474", "#C4986E", "#C7895E", "#BF8863", "#B78B68", "#B8875E", "#A56F4E", "#A6724A", "#A56439", "#976141", "#91603D", "#7C4D31", "#764A35", "#764A34", "#6B4936", "#56372D"], "m": "#C7895E", "j": -0.15}, {"p": "Touche Eclat All-In-One Glow Foundation", "b": "Yves Saint Laurent", "y": 2018, "n": 3, "v": 0.00445, "h": ["#EEC3A1", "#EDAF7E", "#DC9A6F"], "m": "#EDAF7E", "j": 0.043}, {"p": "Touche Eclat Le Teint Radiant Liquid Foundation", "b": "Yves Saint Laurent", "y": 2018, "n": 25, "v": 0.00706, "h": ["#E4BFAD", "#E1C1AD", "#DCBFA7", "#D6B59D", "#D5B39C", "#D3AD97", "#D3AC92", "#D4A791", "#C1A398", "#CAA88E", "#C8A68E", "#C7A28F", "#C3A493", "#C7A98E", "#D6A47E", "#C0A18C", "#C29D8A", "#C09D89", "#C88F79", "#CB9370", "#B79479", "#B07C5B", "#B0715B", "#976E5D", "#906A5E"], "m": "#C3A493", "j": -0.05}, {"p": "Traceless Foundation Stick", "b": "TOM FORD", "y": 2017, "n": 29, "v": 0.03015, "h": ["#FDE5D4", "#F5E2CE", "#F8D5C1", "#F6CDB5", "#EFC4A3", "#EEC49F", "#EFC29D", "#EEB296", "#F1AF8F", "#E9AB81", "#D9B188", "#D7A683", "#DE987B", "#D3A685", "#D2A884", "#DAA37C", "#D2A57F", "#CCA282", "#AC6C5D", "#B16E4B", "#A47252", "#A26C51", "#A26C50", "#A76347", "#855F4F", "#8F6142", "#815633", "#705144", "#5A4642"], "m": "#D2A884", "j": -0.27}, {"p": "Traceless Soft Matte Foundation", "b": "TOM FORD", "y": 2020, "n": 39, "v": 0.0192, "h": ["#F0D8C2", "#EED8C2", "#E4C7B2", "#E2D0B3", "#E2CCB3", "#E4CCB0", "#E1CAB0", "#E3C9AD", "#E2C8AE", "#E3C7AC", "#DCC3B3", "#E0C6AD", "#E2C9AA", "#E2CCA9", "#D9C1A8", "#D1B49B", "#D1B29A", "#D1B399", "#D3B497", "#D2B395", "#D1B393", "#D2B08D", "#D0AB89", "#CEA985", "#CDAB86", "#C7A987", "#C99F7F", "#C9A27C", "#C69C7C", "#B0885F", "#AF835D", "#B17750", "#A87959", "#A07356", "#98694D", "#8A664E", "#89624A", "#845A42", "#75503F"], "m": "#D2B395", "j": -0.076}, {"p": "Transformatte Pore Vanishing Matte Foundation", "b": "Natasha Denona", "y": 2018, "n": 6, "v": 0.00858, "h": ["#FAF2E6", "#F8E3CF", "#F0D1B5", "#F3CDAC", "#EACAAB", "#CDAB89"], "m": "#F3CDAC", "j": 0.014}, {"p": "Travel Size Babassu Foundcealer Skincare Foundation Broad Spectrum SPF 20", "b": "Tarte", "y": 2021, "n": 5, "v": 0.00657, "h": ["#EBC8AE", "#EBC8AC", "#DFB18F", "#D8B091", "#D49860"], "m": "#DFB18F", "j": -0.239}, {"p": "Travel Size Face Tape Foundation", "b": "Tarte", "y": 2021, "n": 6, "v": 0.01587, "h": ["#EDCDB5", "#EABFA2", "#DEA889", "#D79F7A", "#C48A65", "#AF7245"], "m": "#D79F7A", "j": 0.2}, {"p": "TruBlend Matte Made Liquid Foundation", "b": "CoverGirl", "y": 2019, "n": 30, "v": 0.01899, "h": ["#FBC798", "#E4B292", "#DAB197", "#E0B190", "#DBAB94", "#D7A98F", "#D8A689", "#D3B18B", "#DEA77D", "#D2AC88", "#E1A475", "#DAA078", "#D1986B", "#CA9470", "#C69972", "#CA966E", "#B98162", "#AE7959", "#A97857", "#AE7B50", "#9E6B4D", "#966C54", "#996D48", "#91674F", "#8D6146", "#8D613F", "#85573A", "#866135", "#72503B", "#6A4F43"], "m": "#CA966E", "j": -0.269}, {"p": "True Match Lumi Healthy Luminous Makeup", "b": "L'Oréal", "y": 2020, "n": 15, "v": 0.01352, "h": ["#F3C8AA", "#F2CBA8", "#DFB798", "#E0B695", "#DCAB81", "#D6A482", "#D1A47E", "#CC9F7D", "#CA9B75", "#C5987A", "#C89874", "#CD9365", "#C6936A", "#A4704B", "#7D523A"], "m": "#CC9F7D", "j": 0.255}, {"p": "True Match Super-Blendable Foundation Makeup", "b": "L'Oréal", "y": 2019, "n": 24, "v": 0.01986, "h": ["#D8C0AA", "#DBB6A3", "#D6BAA7", "#D8B59C", "#D0A896", "#D1B094", "#CEAE93", "#D2A489", "#D2A488", "#C5A98C", "#C5A389", "#C2A088", "#C0A284", "#BEA086", "#C09982", "#B59C88", "#BB9879", "#B29471", "#AF8D72", "#9E754F", "#927051", "#8E6D51", "#936549", "#7C4F2E"], "m": "#C0A284", "j": -0.241}, {"p": "True Portrait Medium Coverage Shake Foundation", "b": "KVD Vegan Beauty", "y": 2020, "n": 31, "v": 0.03646, "h": ["#FEE7DB", "#ECCAA8", "#EEC6A2", "#EAC39D", "#DFB398", "#D6AE8B", "#DAB182", "#D3AB85", "#D8A87D", "#D6AE7E", "#D2A275", "#D3A073", "#CF9B74", "#D19D6F", "#D1966D", "#CF986B", "#C18F60", "#B88558", "#B27E56", "#AD7A4E", "#A8714B", "#A46748", "#946243", "#7F573B", "#734B35", "#644634", "#624432", "#5E3C2C", "#5D392C", "#4F352B", "#483329"], "m": "#CF986B", "j": 0.206}, {"p": "True Skin Hydrating Foundation", "b": "Catrice", "y": 2021, "n": 8, "v": 0.0227, "h": ["#EEBF97", "#E1AB82", "#DEA682", "#D59975", "#C88D69", "#C07A54", "#935332", "#864929"], "m": "#C88D69", "j": 0.242}, {"p": "True Skin Serum Foundation", "b": "ILIA", "y": 2024, "n": 18, "v": 0.0159, "h": ["#FEDEC8", "#FDDBC8", "#F4DACB", "#FCD4C0", "#EFDAC9", "#F9D3BF", "#F2D6C0", "#F1C8B3", "#EDC5B1", "#ECC4AB", "#E2B49B", "#E3B89A", "#DEB294", "#D29A7F", "#D39C7B", "#C1825E", "#C47F4E", "#B26D52"], "m": "#ECC4AB", "j": 0.288}, {"p": "Tuscan Sunshine Luminous Foundation", "b": "KIKO Milano", "y": 2021, "n": 2, "v": 0.02201, "h": ["#CB8051", "#824E2F"], "m": "#824E2F", "j": 0.181}, {"p": "Ultimate Coverage 24 Hour Foundation", "b": "BECCA Cosmetics", "y": 2018, "n": 38, "v": 0.04243, "h": ["#F2CBB4", "#F3CEB0", "#F6C8A7", "#F0C4AB", "#EFCBA4", "#F2C79D", "#EEC29C", "#E5AE8F", "#E0AE8C", "#DFB38A", "#E1B186", "#E2AD7F", "#D8A284", "#DBA679", "#D59C79", "#CE9770", "#CC9A70", "#C38353", "#AA7555", "#AD6D4B", "#AA6D46", "#A56949", "#A36446", "#A0633F", "#965837", "#865034", "#7B472E", "#79442C", "#74462C", "#754127", "#713E2A", "#6C3923", "#663727", "#643927", "#5B332A", "#5B3429", "#4F322C", "#472D29"], "m": "#AD6D4B", "j": 0.168}, {"p": "Ultra HD Invisible Cover Foundation", "b": "MAKE UP FOR EVER", "y": 2019, "n": 47, "v": 0.01646, "h": ["#E0C4B6", "#DDBFA7", "#D8C0A6", "#DDC0A0", "#E0BF96", "#D0AF9B", "#C9B19E", "#CEA996", "#C7A797", "#C5AF97", "#C3A796", "#C0A18B", "#C19E89", "#C09C88", "#C0A487", "#C59C82", "#C0A186", "#BFA386", "#C19C82", "#B3957A", "#B28E78", "#B18B75", "#B09076", "#AE8C75", "#B18C71", "#AD8A74", "#AE8E71", "#AC8672", "#B38768", "#AE8A6C", "#AE856A", "#A9816E", "#997861", "#9A775D", "#9B785A", "#98705C", "#9A7352", "#997153", "#956C53", "#966F4D", "#85644E", "#78544A", "#6A5248", "#7B4E37", "#694E3F", "#6B4533", "#643E2F"], "m": "#AE8C75", "j": 0.085}, {"p": "Ultra HD Invisible Cover Stick Foundation", "b": "MAKE UP FOR EVER", "y": 2021, "n": 19, "v": 0.01341, "h": ["#F7D9CE", "#E9CDC2", "#ECC6AE", "#D9B199", "#D6AA96", "#DEAD89", "#D6A58C", "#C9A293", "#D5A485", "#D8A37B", "#D5A07D", "#D79F7A", "#D09E7F", "#CC9975", "#D1936E", "#B9815C", "#9C6E5B", "#A36A49", "#956355"], "m": "#D8A37B", "j": 0.167}, {"p": "Vanish Seamless Finish Foundation Stick", "b": "HOURGLASS", "y": 2020, "n": 27, "v": 0.02908, "h": ["#EDC2B1", "#ECBEAF", "#DBC7B6", "#EFC8A1", "#F3BE9D", "#E1B79F", "#E7B786", "#DBB48D", "#C5A991", "#DFA46A", "#CEA074", "#C19573", "#C68B67", "#C59365", "#B79069", "#AE7D55", "#B6804C", "#966D57", "#A77445", "#986B4B", "#9F6B34", "#915A3B", "#7F503E", "#876035", "#78532C", "#654231", "#544034"], "m": "#C59365", "j": -0.219}, {"p": "Vanish Seamless Finish Liquid Foundation", "b": "HOURGLASS", "y": 2020, "n": 28, "v": 0.02407, "h": ["#EDC2B1", "#ECBEAF", "#DBC8B6", "#EFC8A1", "#F3BE9D", "#E1B79F", "#E7B786", "#DBB48D", "#D7A283", "#C5A991", "#D8A276", "#DFA46A", "#BF9B79", "#C19573", "#C68B67", "#C59365", "#B79069", "#B5865A", "#AE7D55", "#B6804C", "#966D57", "#A77445", "#986B4B", "#9F6B34", "#915A3B", "#7F503E", "#654231", "#544034"], "m": "#C68B67", "j": 0.022}, {"p": "Veil Fluid Makeup", "b": "HOURGLASS", "y": 2020, "n": 10, "v": 0.01809, "h": ["#F6D3AB", "#EEC5A9", "#E8B89B", "#E2B08F", "#D8A27B", "#CD9775", "#CC9762", "#B8805F", "#B06F4D", "#92663F"], "m": "#CD9775", "j": 0.009}, {"p": "Veiled Threat Weightless Micro-Blurring Foundation", "b": "SMITH & CULT", "y": 2019, "n": 35, "v": 0.02785, "h": ["#F4E2DA", "#F2E2D7", "#F3C7B1", "#EBC8B0", "#EDC1AA", "#EFCEA7", "#ECC3A7", "#E8C6A4", "#EBB793", "#F1AE84", "#E0AF8B", "#D9B090", "#DDAE87", "#D9AC8A", "#DFA881", "#DDA57E", "#DC9D76", "#DD9B73", "#E99B63", "#E29D68", "#E09158", "#CF9D69", "#DC834F", "#D58655", "#D98D4E", "#C97F53", "#C87D53", "#C77341", "#AD6639", "#AB5328", "#87452A", "#83432D", "#82472C", "#7C4123", "#6B3927"], "m": "#DD9B73", "j": 0.215}, {"p": "Velvet Matte Longwear Foundation", "b": "ULTA", "y": 2021, "n": 24, "v": 0.02474, "h": ["#F7E7D9", "#F4E1D1", "#F0D7B7", "#F1CDAE", "#F0CDAF", "#EEC6A3", "#ECC0A3", "#EAC5A1", "#E6B88E", "#E4AE7F", "#E4A073", "#E5A971", "#DEAF77", "#DCAA77", "#D79B70", "#D89965", "#D4915F", "#CC8357", "#C77C4D", "#B67248", "#A05D44", "#AB5C37", "#A24E32", "#70412E"], "m": "#DEAF77", "j": -0.022}, {"p": "Vibrancy Argan Oil Foundation Fluid", "b": "Josie Maran", "y": 2020, "n": 6, "v": 0.01889, "h": ["#E7CAC0", "#E4C4B7", "#D5B19F", "#CBAE9F", "#A97F6B", "#9E715F"], "m": "#CBAE9F", "j": -0.069}, {"p": "Wanderlust Powder Foundation", "b": "Wander Beauty", "y": 2021, "n": 10, "v": 0.02406, "h": ["#FEE4D3", "#FDDCC7", "#FCCAAC", "#EBCCAA", "#EBC09B", "#CBA88C", "#C1967C", "#AF8D74", "#A47E64", "#9F7254"], "m": "#CBA88C", "j": 0.084}, {"p": "Water Blend Face & Body Foundation", "b": "MAKE UP FOR EVER", "y": 2017, "n": 1, "v": null, "h": ["#A1745D"], "m": "#A1745D", "j": -0.14}, {"p": "Woke Up Like This Flawless Finish Foundation", "b": "LAWLESS", "y": 2021, "n": 15, "v": 0.02462, "h": ["#E6C2B5", "#DCBFA9", "#E6B29F", "#DDAF8F", "#DCAE8C", "#E0B083", "#CDA480", "#C3A77F", "#C49873", "#B48358", "#A06F4F", "#7F615D", "#916A3E", "#836134", "#685747"], "m": "#C3A77F", "j": -0.216}, {"p": "Your Skin But Better CC+ Airbrush Perfecting Color Correcting Setting Powder", "b": "It Cosmetics", "y": 2020, "n": 7, "v": 0.01818, "h": ["#FDECE1", "#FAE4D2", "#F9C49A", "#F3C39D", "#F7B892", "#E69664", "#C17A58"], "m": "#F3C39D", "j": -0.013}, {"p": "Your Skin But Better Foundation + Skincare", "b": "It Cosmetics", "y": 2021, "n": 36, "v": 0.0312, "h": ["#FAE6D2", "#E8CCB5", "#F0CBA7", "#ECC8A8", "#EAC1A9", "#EDC6A1", "#ECC097", "#DEB391", "#E0B78F", "#DDB290", "#D3A187", "#D6A982", "#D79F7A", "#CCA17B", "#D7A06F", "#CD996C", "#D09868", "#D3965D", "#C1936F", "#C99567", "#B6855A", "#B47E50", "#AA7451", "#B87241", "#9E6E4D", "#9A6542", "#9E6338", "#945E40", "#996239", "#8E512B", "#7C4E3A", "#644846", "#673F39", "#73492A", "#6A3C22", "#603725"], "m": "#C1936F", "j": -0.05}, {"p": "Youthful Glow Foundation Serum Drops", "b": "ULTA", "y": 2019, "n": 21, "v": 0.02278, "h": ["#E7C6AF", "#E2CEB0", "#E4B896", "#D8B39A", "#D8B58F", "#DCA783", "#DAA780", "#D09F77", "#D39A68", "#D69B64", "#CE985F", "#D08856", "#C47F50", "#C47D4C", "#C47B46", "#B56E39", "#AA5524", "#994E24", "#894725", "#853B27", "#863B1F"], "m": "#CE985F", "j": -0.16}, {"p": "Zero Gravity C2P Foundation", "b": "Au Naturale", "y": 2020, "n": 11, "v": 0.03009, "h": ["#E9CBB3", "#D9B192", "#DDAD83", "#D1A580", "#C38469", "#B5845C", "#985A4A", "#985E41", "#835240", "#6D3E32", "#603F35"], "m": "#B5845C", "j": -0.079}], "years": [{"year": 2016, "median": 28.0, "count": 3}, {"year": 2017, "median": 26.0, "count": 28}, {"year": 2018, "median": 12.0, "count": 16}, {"year": 2019, "median": 21.5, "count": 32}, {"year": 2020, "median": 15.0, "count": 93}, {"year": 2021, "median": 14.0, "count": 118}, {"year": 2022, "median": 4.0, "count": 4}, {"year": 2023, "median": 27.5, "count": 2}, {"year": 2024, "median": 12.0, "count": 17}, {"year": 2025, "median": 49.0, "count": 1}], "trend": {"slope": -1.3998, "intercept": 2846.62}, "lvTrend": {"slope": -0.0007635156947139563, "intercept": 1.5620068621982843}, "lasso": {"names": ["Release year", "It Cosmetics", "Benefit Cosmetics", "Josie Maran", "Marc Jacobs Beauty", "Givenchy", "Physicians Formula", "Dr. Jart+", "Pretty Vulgar", "Clinique", "Juvia's Place", "HUDA BEAUTY", "ColourPop", "Dose Of Colors", "Estée Lauder", "UOMA Beauty", "bareMinerals", "Jouer Cosmetics", "Morphe", "COVER FX", "MAC", "FENTY BEAUTY by Rihanna"], "coefs": [-1.238, -0.402, -0.285, -0.261, -0.245, -0.214, -0.188, -0.136, -0.126, -0.113, 0.001, 0.028, 0.044, 0.114, 0.184, 0.227, 0.29, 0.339, 0.355, 0.631, 0.734, 1.901]}, "models": {"shade": [{"name": "M1", "label": "Year only", "train": 13.03, "cv": 13.08}, {"name": "M2", "label": "Year + brand", "train": 9.42, "cv": 14.38}, {"name": "M3", "label": "LASSO", "train": 12.23, "cv": 13.0}, {"name": "M4", "label": "Segmented + LASSO", "train": 12.23, "cv": 13.0}], "light": [{"name": "L1", "label": "Year only", "train": 0.0131, "cv": 0.0129}, {"name": "L2", "label": "Year + brand", "train": 0.009, "cv": 0.0151}, {"name": "L3", "label": "LASSO", "train": 0.01, "cv": 0.0128}]}, "defaults": {"a": "Pro Filt'r Soft Matte Longwear Foundation", "b": "Dream Radiant Liquid Foundation"}};
+const lines = D.lines;
 
-const years = data.yearly.map(d => d.year);
-const shades = data.yearly.map(d => +d.avg_shade_count.toFixed(1));
-const maxShade = Math.max(...shades);
+const INK = "#2b1d16";
+const ACCENT = "#b5653a";
+const RULE = "#e2d5c7";
+const MUTED = "#7a6a5e";
+const FONT = "Urbanist, Helvetica Neue, sans-serif";
 
-Plotly.newPlot('chart1', [
-  {x: years, y: shades, type: 'scatter', mode: 'lines+markers',
-    line: {color: '#000', width: 2}, marker: {color: '#000', size: 6},
-    name: 'Avg shade count',
-    hovertemplate: '<b>%{x}</b><br>Avg shades: %{y}<extra></extra>'},
-  {x: [2017, 2017], y: [0, maxShade * 1.2], type: 'scatter', mode: 'lines',
-    line: {color: '#999', width: 1.5, dash: 'dash'}, name: 'Fenty launch (2017)', hoverinfo: 'skip'}
-], {
-  paper_bgcolor: '#fff', plot_bgcolor: '#fff',
-  margin: {t: 10, b: 50, l: 60, r: 20},
-  xaxis: {title: 'Release Year', gridcolor: '#f0f0f0', linecolor: '#e0e0e0'},
-  yaxis: {title: 'Avg Shade Count', gridcolor: '#f0f0f0', linecolor: '#e0e0e0'},
-  legend: {orientation: 'h', y: -0.2},
-  font: {family: 'Inter, sans-serif', color: '#0a0a0a', size: 12}
-}, {responsive: true});
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const narrow = window.matchMedia("(max-width: 860px)").matches;
+const hasPlotly = typeof window.Plotly !== "undefined";
+const config = { displayModeBar: false, responsive: true };
 
-Plotly.newPlot('chart2', [
-  {x: data.bin_centers, y: data.pre_hist, type: 'bar', name: 'Pre-2017',
-    marker: {color: 'rgba(0,0,0,0.7)'},
-    hovertemplate: 'Lightness: %{x:.2f}<br>Count: %{y}<extra>Pre-2017</extra>'},
-  {x: data.bin_centers, y: data.post_hist, type: 'bar', name: 'Post-2017',
-    marker: {color: 'rgba(150,150,150,0.6)'},
-    hovertemplate: 'Lightness: %{x:.2f}<br>Count: %{y}<extra>Post-2017</extra>'}
-], {
-  barmode: 'overlay',
-  paper_bgcolor: '#fff', plot_bgcolor: '#fff',
-  margin: {t: 10, b: 50, l: 60, r: 20},
-  xaxis: {title: 'Lightness (0 = darkest, 1 = lightest)', gridcolor: '#f0f0f0', linecolor: '#e0e0e0'},
-  yaxis: {title: 'Shade Count', gridcolor: '#f0f0f0', linecolor: '#e0e0e0'},
-  legend: {orientation: 'h', y: -0.2},
-  font: {family: 'Inter, sans-serif', color: '#0a0a0a', size: 12}
-}, {responsive: true});
+function lightness(hex) {
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  return (Math.max(r, g, b) + Math.min(r, g, b)) / 2;
+}
 
-Plotly.newPlot('chart3', [
-  {x: data.brand_shades, y: data.brands, type: 'bar', orientation: 'h',
-    marker: {color: '#000'},
-    hovertemplate: '%{y}<br>Avg shades: %{x:.1f}<extra></extra>'}
-], {
-  paper_bgcolor: '#fff', plot_bgcolor: '#fff',
-  margin: {t: 10, b: 50, l: 160, r: 40},
-  xaxis: {title: 'Avg Shade Count per Product Line', gridcolor: '#f0f0f0', linecolor: '#e0e0e0'},
-  yaxis: {gridcolor: '#f0f0f0', linecolor: '#e0e0e0'},
-  font: {family: 'Inter, sans-serif', color: '#0a0a0a', size: 12}
-}, {responsive: true});
+function drawStrip() {
+  const all = lines.flatMap((l) => l.h).map((h) => [h, lightness(h)]).sort((a, b) => b[1] - a[1]);
+  const canvas = document.getElementById("strip");
+  canvas.width = all.length;
+  canvas.height = 1;
+  const ctx = canvas.getContext("2d");
+  all.forEach(([h], i) => {
+    ctx.fillStyle = h;
+    ctx.fillRect(i, 0, 1, 1);
+  });
+}
+
+function layout(extra) {
+  const axis = { gridcolor: RULE, zeroline: false, linecolor: INK, tickfont: { color: MUTED } };
+  return {
+    paper_bgcolor: "rgba(0,0,0,0)",
+    plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: FONT, color: INK, size: 14 },
+    margin: { t: 30, r: 10, b: 60, l: 60 },
+    showlegend: false,
+    hoverlabel: { bgcolor: INK, bordercolor: INK, font: { color: "#fbf7f2", family: FONT } },
+    ...extra,
+    xaxis: { ...axis, ...(extra.xaxis || {}) },
+    yaxis: { ...axis, ...(extra.yaxis || {}) },
+  };
+}
+
+function plot(id, traces, lay) {
+  const el = document.getElementById(id);
+  return Plotly.newPlot(el, traces, lay, config).then(() => el.removeAttribute("data-loading"));
+}
+
+function showChartError() {
+  document.querySelectorAll(".chart").forEach((el) => {
+    el.removeAttribute("data-loading");
+    el.setAttribute("data-error", "");
+    el.textContent = "This chart couldn't load. Check your connection and refresh the page.";
+  });
+  document.querySelectorAll(".toolbar").forEach((t) => (t.hidden = true));
+}
+
+function drawLinesChart() {
+  const trendX = [2015.6, 2025.4];
+  const traces = [
+    {
+      x: lines.map((l) => l.y + l.j),
+      y: lines.map((l) => l.n),
+      mode: "markers",
+      type: "scatter",
+      marker: {
+        color: lines.map((l) => l.m),
+        size: narrow ? 8 : 11,
+        opacity: 0.95,
+        line: { color: "rgba(43,29,22,0.55)", width: 1 },
+      },
+      customdata: lines.map((l, i) => [l.p, l.b, l.y, i]),
+      hovertemplate: "<b>%{customdata[1]}</b><br>%{customdata[0]}<br>%{customdata[2]} · %{y} shades<extra></extra>",
+    },
+    {
+      x: D.years.map((d) => d.year),
+      y: D.years.map((d) => d.median),
+      customdata: D.years.map((d) => d.count),
+      mode: "markers",
+      type: "scatter",
+      marker: { symbol: "line-ew", size: narrow ? 22 : 38, line: { width: narrow ? 2.5 : 3.5, color: INK } },
+      hovertemplate: "<b>%{x}</b><br>Median: %{y} shades<br>%{customdata} lines<extra></extra>",
+    },
+    {
+      x: trendX,
+      y: trendX.map((x) => D.trend.intercept + D.trend.slope * x),
+      mode: "lines",
+      type: "scatter",
+      line: { color: ACCENT, width: 3, dash: "dot" },
+      hoverinfo: "skip",
+      visible: false,
+    },
+  ];
+
+  return plot("lines-chart", traces, layout({
+    xaxis: {
+      range: [2015.5, 2025.5],
+      tickvals: D.years.map((d) => d.year),
+      ticktext: D.years.map((d) => `${narrow ? "'" + String(d.year).slice(2) : d.year}<br><span style="font-size:11px;color:${MUTED}">n=${d.count}</span>`),
+      tickangle: 0,
+      showgrid: false,
+    },
+    yaxis: { title: { text: "Shades in the line", font: { color: MUTED, size: 13 } }, range: [0, 64] },
+    margin: { t: 36, r: 10, b: 56, l: 60 },
+    shapes: [{
+      type: "rect", xref: "x", yref: "paper", x0: 2016.55, x1: 2017.45, y0: 0, y1: 1,
+      fillcolor: "rgba(181,101,58,0.09)", line: { width: 0 }, layer: "below",
+    }],
+    annotations: [{
+      x: 2017, y: 1, xref: "x", yref: "paper", yanchor: "bottom", showarrow: false,
+      text: "Fenty launches", font: { color: ACCENT, size: 13 },
+    }],
+  })).then(() => {
+    document.getElementById("lines-chart").on("plotly_click", (e) => {
+      const point = e.points[0];
+      if (point.curveNumber !== 0) return;
+      setPane("a", point.customdata[3]);
+      document.getElementById("explorer").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  });
+}
+
+function highlightBrand(name) {
+  const input = document.getElementById("brand-search");
+  const readout = document.getElementById("brand-readout");
+  const match = D.brandList.find((b) => b.toLowerCase() === name.trim().toLowerCase());
+
+  document.querySelectorAll(".text-btn[data-brand]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(!!match && btn.dataset.brand === match));
+  });
+  input.setAttribute("aria-invalid", String(!match && name.trim().length > 2 && !D.brandList.some((b) => b.toLowerCase().startsWith(name.trim().toLowerCase()))));
+
+  if (!match) {
+    Plotly.restyle("lines-chart", { "marker.opacity": 0.95, "marker.size": narrow ? 8 : 11 }, [0]);
+    readout.textContent = input.getAttribute("aria-invalid") === "true" ? "No brand by that name in our data." : "";
+    return;
+  }
+
+  input.value = match;
+  const mine = lines.filter((l) => l.b === match);
+  const avg = mine.reduce((s, l) => s + l.n, 0) / mine.length;
+  Plotly.restyle("lines-chart", {
+    "marker.opacity": [lines.map((l) => (l.b === match ? 1 : 0.12))],
+    "marker.size": [lines.map((l) => (l.b === match ? (narrow ? 12 : 16) : (narrow ? 7 : 10)))],
+  }, [0]);
+  readout.textContent = `${match}: ${mine.length} line${mine.length > 1 ? "s" : ""}, averaging ${avg.toFixed(1)} shades`;
+}
+
+function setupBrandControls() {
+  D.brandList = [...new Set(lines.map((l) => l.b))].sort((a, b) => a.localeCompare(b));
+  document.getElementById("brand-options").innerHTML = D.brandList.map((b) => `<option value="${b}">`).join("");
+
+  const input = document.getElementById("brand-search");
+  input.addEventListener("input", () => highlightBrand(input.value));
+  document.querySelectorAll(".text-btn[data-brand]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      input.value = btn.dataset.brand;
+      highlightBrand(btn.dataset.brand);
+    });
+  });
+
+  document.getElementById("trend-toggle").addEventListener("change", (e) => {
+    Plotly.restyle("lines-chart", { visible: e.target.checked }, [2]);
+  });
+}
+
+const lineLabel = (l) => `${l.b} · ${l.p} (${l.y})`;
+const labelToIndex = new Map(lines.map((l, i) => [lineLabel(l), i]));
+
+function setPane(key, i) {
+  const l = lines[i];
+  const pane = document.getElementById(`pane-${key}`);
+  const input = pane.querySelector("input");
+  input.value = lineLabel(l);
+  input.removeAttribute("aria-invalid");
+  pane.querySelector(".msg").textContent = "";
+  pane.querySelector(".meta").innerHTML = `
+    <span class="count">${l.n}</span>
+    <strong>${l.b}</strong>
+    <span class="product">${l.p}</span>
+    <span class="facts">${l.n === 1 ? "shade" : "shades"} · est. release ${l.y}</span>`;
+  pane.querySelector(".swatches").innerHTML = l.h
+    .map((h, j) => `<span class="swatch" style="--c:${h};--i:${j}" data-hex="${h}"></span>`)
+    .join("");
+
+  const lightest = l.h[0];
+  const deepest = l.h[l.h.length - 1];
+  const fill = pane.querySelector(".range-fill");
+  fill.style.left = `${(1 - lightness(lightest)) * 100}%`;
+  fill.style.width = `${Math.max((lightness(lightest) - lightness(deepest)) * 100, 1.5)}%`;
+  fill.style.background = `linear-gradient(to right, ${lightest}, ${deepest})`;
+}
+
+function setupExplorer() {
+  document.getElementById("line-options").innerHTML = lines
+    .map((l) => `<option value="${lineLabel(l).replace(/"/g, "&quot;")}">`)
+    .join("");
+
+  ["a", "b"].forEach((key) => {
+    const pane = document.getElementById(`pane-${key}`);
+    const input = pane.querySelector("input");
+    input.addEventListener("change", () => {
+      const i = labelToIndex.get(input.value);
+      if (i !== undefined) {
+        setPane(key, i);
+      } else {
+        input.setAttribute("aria-invalid", "true");
+        pane.querySelector(".msg").textContent = "No line matches that. Pick one from the list as you type.";
+      }
+    });
+  });
+
+  const resetPair = () => {
+    setPane("a", lines.findIndex((l) => l.p === D.defaults.a));
+    setPane("b", lines.findIndex((l) => l.p === D.defaults.b));
+  };
+
+  document.getElementById("random-b").addEventListener("click", () => {
+    setPane("b", Math.floor(Math.random() * lines.length));
+  });
+  document.getElementById("reset-pair").addEventListener("click", resetPair);
+  resetPair();
+}
+
+function drawLassoChart() {
+  const names = D.lasso.names.map((n) => (n === "FENTY BEAUTY by Rihanna" ? "Fenty Beauty" : n));
+  const colors = D.lasso.names.map((n, i) => {
+    if (n === "FENTY BEAUTY by Rihanna") return ACCENT;
+    if (n === "Release year") return INK;
+    return D.lasso.coefs[i] > 0 ? "#d6b49c" : "#d9cfc6";
+  });
+
+  return plot("lasso-chart", [{
+    x: D.lasso.coefs,
+    y: names,
+    type: "bar",
+    orientation: "h",
+    marker: { color: colors },
+    hovertemplate: "<b>%{y}</b><br>Effect: %{x:.2f}<extra></extra>",
+  }], layout({
+    xaxis: { title: { text: "Effect on shade count (standardized)", font: { color: MUTED, size: 13 } }, zeroline: true, zerolinecolor: INK, showline: false },
+    yaxis: { automargin: true, tickfont: { color: INK }, showline: false },
+    margin: { t: 24, r: 10, b: 56, l: 10 },
+    annotations: [
+      { x: 0.06, y: 1.01, xref: "x", yref: "paper", xanchor: "left", yanchor: "bottom", showarrow: false, text: "more shades →", font: { color: MUTED, size: 12 } },
+      { x: -0.06, y: 1.01, xref: "x", yref: "paper", xanchor: "right", yanchor: "bottom", showarrow: false, text: "← fewer shades", font: { color: MUTED, size: 12 } },
+    ],
+  }));
+}
+
+function drawSpreadChart() {
+  const withSpread = lines.filter((l) => l.v && l.v > 0);
+  const trendX = [2015.6, 2025.4];
+
+  return plot("spread-chart", [
+    {
+      x: withSpread.map((l) => l.y + l.j),
+      y: withSpread.map((l) => l.v),
+      mode: "markers",
+      type: "scatter",
+      marker: { color: withSpread.map((l) => l.m), size: narrow ? 7 : 10, line: { color: "rgba(43,29,22,0.5)", width: 1 } },
+      customdata: withSpread.map((l) => [l.b, l.p, l.y]),
+      hovertemplate: "<b>%{customdata[0]}</b><br>%{customdata[1]}<br>%{customdata[2]} · spread %{y:.4f}<extra></extra>",
+    },
+    {
+      x: trendX,
+      y: trendX.map((x) => D.lvTrend.intercept + D.lvTrend.slope * x),
+      mode: "lines",
+      type: "scatter",
+      line: { color: ACCENT, width: 3 },
+      hoverinfo: "skip",
+    },
+  ], layout({
+    xaxis: { range: [2015.5, 2025.5], dtick: 1, showgrid: false, tickformat: "d" },
+    yaxis: { title: { text: "Lightness spread within a line", font: { color: MUTED, size: 13 } }, rangemode: "tozero" },
+    annotations: [{
+      x: 2022.5, y: D.lvTrend.intercept + D.lvTrend.slope * 2022.5, yshift: 16, showarrow: false,
+      text: "trend: nearly flat", font: { color: ACCENT, size: 13 },
+    }],
+  }));
+}
+
+const modelNotes = {
+  shade: "<strong>Simpler held up better</strong>Adding a term for every brand (M2) fit the training data best but did worst on new data, which is classic overfitting. LASSO (M3) and the model with a built-in 2017 break (M4) tied for the lowest test error.",
+  light: "<strong>Same story for lightness spread</strong>The full brand model (L2) overfits again, and the year-only model (L1) does about as well as anything else. There isn't much signal to find.",
+};
+
+function drawModelChart(set) {
+  const rows = D.models[set];
+  const fmt = set === "shade" ? ".2f" : ".4f";
+  const labels = rows.map((r) => `${r.name}<br><span style="font-size:11px;color:${MUTED}">${r.label}</span>`);
+
+  document.getElementById("model-note").innerHTML = modelNotes[set];
+  if (!hasPlotly) return Promise.resolve();
+
+  return Plotly.react("model-chart", [
+    {
+      x: labels, y: rows.map((r) => r.train), type: "bar", name: "Training error",
+      marker: { color: "#d9cfc6" }, texttemplate: `%{y:${fmt}}`, textposition: "outside",
+      hovertemplate: `Training RMSE: %{y:${fmt}}<extra></extra>`,
+    },
+    {
+      x: labels, y: rows.map((r) => r.cv), type: "bar", name: "Test error (CV)",
+      marker: { color: ACCENT }, texttemplate: `%{y:${fmt}}`, textposition: "outside",
+      hovertemplate: `Cross-validated RMSE: %{y:${fmt}}<extra></extra>`,
+    },
+  ], layout({
+    barmode: "group",
+    bargap: 0.35,
+    showlegend: true,
+    legend: { orientation: "h", y: 1.14, x: 0 },
+    xaxis: { showgrid: false },
+    yaxis: { title: { text: "RMSE (lower is better)", font: { color: MUTED, size: 13 } }, rangemode: "tozero" },
+    margin: { t: 50, r: 10, b: 60, l: 60 },
+  }), config).then(() => document.getElementById("model-chart").removeAttribute("data-loading"));
+}
+
+function setupModelToggle() {
+  const buttons = document.querySelectorAll(".seg .text-btn");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      drawModelChart(btn.dataset.set);
+    });
+  });
+  return drawModelChart("shade");
+}
+
+function setupReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach((el) => observer.observe(el));
+}
+
+drawStrip();
+setupExplorer();
+setupReveal();
+
+if (hasPlotly) {
+  drawLinesChart().then(setupBrandControls);
+  drawLassoChart();
+  drawSpreadChart();
+  setupModelToggle();
+} else {
+  document.getElementById("model-note").innerHTML = modelNotes.shade;
+  showChartError();
+}
 </script>
 </body>
 </html>
